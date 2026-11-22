@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>工業配線丙級學科題庫（單元一＋單元二｜131題含電路圖）</title>
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
+    --border: #e2e8f0;
+    --shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 14px 64px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    letter-spacing: 0.5px;
+  }
+  header .subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .row + .row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .label-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn.danger-btn {
+    color: var(--danger);
+    border-color: #fecaca;
+    background: #fff5f5;
+  }
+  .btn.danger-btn:hover { background: var(--danger-soft); }
+  .btn.danger-btn.active {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+  .btn.warn-btn {
+    color: #92400e;
+    border-color: #fde68a;
+    background: #fffbeb;
+  }
+  .btn.warn-btn:hover { background: var(--warn-soft); }
+  .btn.success-btn {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .btn.primary-btn {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn.primary-btn:hover { background: var(--primary-dark); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: rgba(0,0,0,0.08);
+  }
+  .btn.active .badge, .btn.danger-btn.active .badge {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+  }
+  .toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-chip input { accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; }
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .stats-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-weight: 600;
+    color: var(--text);
+  }
+  .pill.ok { background: var(--success-soft); border-color: #86efac; color: #166534; }
+  .pill.err { background: var(--danger-soft); border-color: #fca5a5; color: #991b1b; }
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .q-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
+  .q-tag.u2 { background: #ecfeff; color: #0e7490; }
+  .q-tag.wrong-tag { background: var(--danger-soft); color: var(--danger); }
+  .q-stem {
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: #0f172a;
+  }
+  .diagram-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 10px 0 18px;
+    min-height: 86px;
+  }
+  .diagram-box svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .options-grid.svg-options {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 11px;
+    border: 2px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text);
+    transition: all 0.14s ease;
+    min-height: 54px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: #93c5fd;
+    background: #f8fbff;
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-idx {
+    flex: 0 0 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+  .opt-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-height: 30px;
+  }
+  .opt-content svg {
+    max-height: 76px;
+    max-width: 100%;
+    display: block;
+  }
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    color: #14532d;
+  }
+  .opt-btn.correct .opt-idx {
+    background: var(--success);
+    color: #fff;
+  }
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: #7f1d1d;
+  }
+  .opt-btn.wrong .opt-idx {
+    background: var(--danger);
+    color: #fff;
+  }
+  .feedback {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .feedback.ok { background: var(--success-soft); color: #166534; border: 1px solid #86efac; }
+  .feedback.err { background: var(--danger-soft); color: #991b1b; border: 1px solid #fca5a5; }
+  .feedback.study { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #bfdbfe; }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .nav-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .jump-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 4px;
+  }
+  .jump-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 7px;
+    padding: 5px 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+  }
+  .jump-btn.current { border-color: var(--primary); background: var(--primary); color: #fff; }
+  .jump-btn.done-ok { background: var(--success-soft); border-color: #86efac; color: #166534; }
+  .jump-btn.done-err { background: var(--danger-soft); border-color: #fca5a5; color: #991b1b; }
+  .jump-btn.in-wrong::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--danger);
+  }
+  .empty-state {
+    text-align: center;
+    padding: 44px 16px;
+    color: var(--muted);
+  }
+  .empty-state h3 { color: var(--text); margin-bottom: 8px; }
+  .study-list-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .search-input {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    min-width: 210px;
+  }
+  .notice-tip {
+    font-size: 0.83rem;
+    color: #9a3412;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    padding: 8px 12px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.15rem; }
+    .q-card { padding: 15px 14px; }
+    .q-stem { font-size: 1.02rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>⚡ 01300 工業配線丙級學科題庫（C1＋C2）</h1>
+    <p class="subtitle">工作項目 01：識圖與繪圖（61題）＋ 工作項目 02：電氣器具之裝置（70題）｜共 131 題（含完整電路圖）</p>
+  </header>
+
+  <section class="panel">
+    <div class="row">
+      <span class="label-title">範圍選擇：</span>
+      <button class="btn" id="scope-all" onclick="setScope('all')">全部題庫 <span class="badge">131</span></button>
+      <button class="btn" id="scope-u1" onclick="setScope('u1')">單元一：識圖與繪圖 <span class="badge">61</span></button>
+      <button class="btn" id="scope-u2" onclick="setScope('u2')">單元二：電氣器具之裝置 <span class="badge">70</span></button>
+      <button class="btn danger-btn" id="scope-wrong" onclick="setScope('wrong')">📌 錯題本練習 <span class="badge" id="wrong-count-badge">0</span></button>
+    </div>
+
+    <div class="row">
+      <span class="label-title">練習模式：</span>
+      <button class="btn" id="mode-quiz" onclick="setMode('quiz')">✍️ 刷題模式</button>
+      <button class="btn" id="mode-study" onclick="setMode('study')">📖 背題模式（單題）</button>
+      <button class="btn" id="mode-list" onclick="setMode('list')">📋 背題總覽（展開全部）</button>
+    </div>
+
+    <div class="row">
+      <span class="label-title">題庫設定：</span>
+      <label class="toggle-chip">
+        <input type="checkbox" id="chk-shuffle-q" onchange="toggleShuffleQ()" />
+        🔀 打亂題目順序
+      </label>
+      <label class="toggle-chip">
+        <input type="checkbox" id="chk-shuffle-opt" onchange="toggleShuffleOpt()" />
+        🎲 打亂答案順序
+      </label>
+      <button class="btn warn-btn" onclick="restartRound()">🔄 重複刷題（重開本輪）</button>
+      <button class="btn" onclick="toggleJumpGrid()">🔢 題號導覽</button>
+      <button class="btn danger-btn" id="btn-clear-wrong" onclick="clearAllWrong()" style="margin-left:auto;">🗑️ 清空錯題本</button>
+    </div>
+
+    <div id="jump-panel" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
+      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:4px;">點擊題號快速跳題（右上角紅點代表目前在錯題本中）：</div>
+      <div class="jump-grid" id="jump-grid"></div>
+    </div>
+  </section>
+
+  <div id="wrong-notice" class="notice-tip" style="display:none;">
+    📌 <strong>錯題本規則：</strong>答對後<strong>不會自動移除</strong>，方便您反覆熟記。確認完全學會後，請手動點擊該題右上方的「<strong>手動移出錯題本</strong>」按鈕。
+  </div>
+
+  <div class="stats-bar">
+    <div class="stats-pills">
+      <span class="pill" id="stat-progress">第 0 / 0 題</span>
+      <span class="pill ok" id="stat-correct">答對：0</span>
+      <span class="pill err" id="stat-wrong-round">本輪答錯：0</span>
+      <span class="pill" id="stat-acc">正確率：0%</span>
+    </div>
+    <div id="search-wrap" style="display:none;">
+      <input class="search-input" id="search-box" type="text" placeholder="🔍 搜尋題目關鍵字或題號..." oninput="render()" />
+    </div>
+  </div>
+
+  <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <main id="app"></main>
+</div>
+
+<script>
+/* =========================================================
+   1. 內嵌向量電路圖與符號庫（對應 PDF 原始題目與選項圖示）
+   ========================================================= */
+const SVG_LIB = {
+  // Q1: 有機械連鎖之電驛線圈 (IEC)
+  q1: `<svg viewBox="0 0 180 110" width="170" height="104" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="90" y1="8" x2="90" y2="30"/><line x1="90" y1="80" x2="90" y2="102"/>
+    <rect x="30" y="30" width="120" height="50"/>
+    <line x1="56" y1="30" x2="56" y2="80"/>
+    <polyline points="56,30 30,55 56,80"/>
+  </svg>`,
+  // Q2: 接於交流之電驛線圈 (IEC)
+  q2: `<svg viewBox="0 0 180 110" width="170" height="104" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="90" y1="8" x2="90" y2="30"/><line x1="90" y1="80" x2="90" y2="102"/>
+    <rect x="30" y="30" width="120" height="50"/>
+    <line x1="60" y1="30" x2="60" y2="80"/>
+    <path d="M38,44 C42,34 46,34 46,55 C46,76 50,76 54,66"/>
+  </svg>`,
+  // Q3: 極限開關的常閉接點 (IEC)
+  q3: `<svg viewBox="0 0 220 74" width="210" height="70" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="15" y1="22" x2="80" y2="22"/>
+    <line x1="80" y1="22" x2="146" y2="54"/>
+    <polyline points="138,58 138,24 205,24"/>
+    <polyline points="103,33 125,33 125,44"/>
+  </svg>`,
+  // Q4: 能延時復歸的常開接點 (IEC)
+  q4: `<svg viewBox="0 0 200 84" width="190" height="80" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="15" y1="34" x2="82" y2="34"/>
+    <line x1="82" y1="34" x2="122" y2="16"/>
+    <line x1="120" y1="34" x2="185" y2="34"/>
+    <line x1="97" y1="27" x2="97" y2="66"/>
+    <line x1="106" y1="23" x2="106" y2="66"/>
+    <path d="M84,74 Q101.5,58 119,74"/>
+  </svg>`,
+  // Q5: 按鈕開關的常開接點 (IEC)
+  q5: `<svg viewBox="0 0 200 84" width="190" height="80" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="15" y1="62" x2="82" y2="62"/>
+    <line x1="82" y1="62" x2="122" y2="44"/>
+    <line x1="120" y1="62" x2="185" y2="62"/>
+    <line x1="100" y1="54" x2="100" y2="20" stroke-dasharray="6,5"/>
+    <polyline points="88,32 88,18 112,18 112,32"/>
+  </svg>`,
+  // Q6: 緊急停止用之常閉接點 (IEC)
+  q6: `<svg viewBox="0 0 200 92" width="190" height="88" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="15" y1="64" x2="80" y2="64"/>
+    <line x1="80" y1="64" x2="122" y2="80"/>
+    <polyline points="116,84 116,64 185,64"/>
+    <line x1="98" y1="71" x2="98" y2="26" stroke-dasharray="6,5"/>
+    <path d="M84,26 A14,14 0 0,1 112,26 Z"/>
+  </svg>`,
+  // Q7: 拉動以啟閉之常閉接點 (IEC)
+  q7: `<svg viewBox="0 0 200 92" width="190" height="88" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="15" y1="22" x2="80" y2="22"/>
+    <line x1="80" y1="22" x2="122" y2="40"/>
+    <polyline points="116,44 116,22 185,22"/>
+    <line x1="98" y1="30" x2="98" y2="64" stroke-dasharray="6,5"/>
+    <polyline points="86,78 86,64 110,64 110,78"/>
+  </svg>`,
+  // Q8: 轉動以啟閉之常開接點 (IEC)
+  q8: `<svg viewBox="0 0 200 88" width="190" height="84" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="15" y1="66" x2="82" y2="66"/>
+    <line x1="82" y1="66" x2="122" y2="48"/>
+    <line x1="120" y1="66" x2="185" y2="66"/>
+    <line x1="100" y1="58" x2="100" y2="24" stroke-dasharray="6,5"/>
+    <polyline points="88,36 88,24 112,24 112,12"/>
+  </svg>`,
+  // Q9: 蜂鳴器 (IEC)
+  q9: `<svg viewBox="0 0 140 104" width="132" height="98" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32,18 L108,18 A38,38 0 0,1 32,18 Z"/>
+    <polyline points="54,53 54,90 22,90"/>
+    <polyline points="86,53 86,90 118,90"/>
+  </svg>`,
+  // Q10: 能閃爍的指示燈 (IEC)
+  q10: `<svg viewBox="0 0 160 110" width="150" height="104" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="64" y1="8" x2="64" y2="26"/><line x1="64" y1="84" x2="64" y2="102"/>
+    <circle cx="64" cy="55" r="29"/>
+    <line x1="43.5" y1="34.5" x2="84.5" y2="75.5"/>
+    <line x1="84.5" y1="34.5" x2="43.5" y2="75.5"/>
+    <polyline points="112,38 112,48 128,48 128,62 112,62 112,72"/>
+  </svg>`,
+  // Q11: 電驛之線圈 (IEC)
+  q11: `<svg viewBox="0 0 180 100" width="170" height="94" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="90" y1="8" x2="90" y2="30"/><line x1="90" y1="74" x2="90" y2="94"/>
+    <rect x="32" y="30" width="116" height="44"/>
+  </svg>`,
+  // Q13: IM 感應電動機
+  q13: `<svg viewBox="0 0 100 100" width="84" height="84" stroke="#111" fill="none" stroke-width="2.6">
+    <circle cx="50" cy="50" r="36"/>
+    <text x="50" y="59" text-anchor="middle" font-size="26" font-family="serif" font-weight="700" fill="#111" stroke="none">IM</text>
+  </svg>`,
+  // Q14: 直流發電機 G_
+  q14: `<svg viewBox="0 0 100 100" width="84" height="84" stroke="#111" fill="none" stroke-width="2.6">
+    <circle cx="50" cy="50" r="36"/>
+    <text x="50" y="53" text-anchor="middle" font-size="28" font-family="serif" font-weight="700" fill="#111" stroke="none">G</text>
+    <line x1="34" y1="68" x2="66" y2="68" stroke-width="3"/>
+  </svg>`,
+  // Q15: 交流發電機 G~
+  q15: `<svg viewBox="0 0 100 100" width="84" height="84" stroke="#111" fill="none" stroke-width="2.6">
+    <circle cx="50" cy="50" r="36"/>
+    <text x="50" y="53" text-anchor="middle" font-size="28" font-family="serif" font-weight="700" fill="#111" stroke="none">G</text>
+    <path d="M34,69 Q42,61 50,69 T66,69" stroke-width="2.8"/>
+  </svg>`,
+  // Q16: 繞線型感應電動機
+  q16: `<svg viewBox="0 0 120 130" width="106" height="114" stroke="#111" fill="none" stroke-width="2.2">
+    <line x1="50" y1="6" x2="50" y2="27"/><line x1="60" y1="6" x2="60" y2="25"/><line x1="70" y1="6" x2="70" y2="27"/>
+    <circle cx="60" cy="65" r="40"/><circle cx="60" cy="65" r="32"/>
+    <text x="60" y="75" text-anchor="middle" font-size="26" font-family="serif" font-weight="700" fill="#111" stroke="none">IM</text>
+    <line x1="50" y1="96" x2="50" y2="124"/><line x1="60" y1="97" x2="60" y2="124"/><line x1="70" y1="96" x2="70" y2="124"/>
+    <circle cx="50" cy="96" r="2.8" fill="#dc2626" stroke="none"/><circle cx="60" cy="97" r="2.8" fill="#dc2626" stroke="none"/><circle cx="70" cy="96" r="2.8" fill="#dc2626" stroke="none"/>
+  </svg>`,
+  // Q17 options
+  q17_1: `<svg viewBox="0 0 110 90" width="94" height="76" stroke="#111" fill="none" stroke-width="2.2">
+    <line x1="55" y1="6" x2="55" y2="28"/>
+    <polyline points="15,28 25,42 35,28 45,42 55,28 65,42 75,28 85,42 95,28"/>
+    <polyline points="15,62 25,48 35,62 45,48 55,62 65,48 75,62 85,48 95,62"/>
+    <line x1="55" y1="62" x2="55" y2="84"/>
+  </svg>`,
+  q17_2: `<svg viewBox="0 0 100 90" width="86" height="76" stroke="#111" fill="none" stroke-width="2">
+    <line x1="20" y1="6" x2="20" y2="84"/><line x1="34" y1="6" x2="34" y2="84"/><line x1="48" y1="6" x2="48" y2="84"/>
+    <polyline points="88,24 58,24 10,36 58,46 10,56 58,68 88,68"/>
+  </svg>`,
+  q17_3: `<svg viewBox="0 0 110 74" width="96" height="64" stroke="#111" fill="none" stroke-width="2.4">
+    <line x1="8" y1="26" x2="102" y2="26" stroke-width="3.2"/>
+    <circle cx="40" cy="26" r="16"/><circle cx="70" cy="26" r="16"/>
+    <line x1="40" y1="42" x2="40" y2="68"/><line x1="70" y1="42" x2="70" y2="68"/>
+  </svg>`,
+  q17_4: `<svg viewBox="0 0 150 74" width="136" height="66" stroke="#111" fill="none" stroke-width="2">
+    <line x1="6" y1="14" x2="144" y2="14"/><line x1="6" y1="26" x2="144" y2="26"/><line x1="6" y1="38" x2="144" y2="38"/>
+    <polyline points="32,68 32,38 42,14 52,38 62,14 72,38 72,68"/>
+    <polyline points="84,68 84,38 94,14 104,38 114,14 124,38 124,68"/>
+  </svg>`,
+  // Q18: VAR
+  q18: `<svg viewBox="0 0 100 100" width="84" height="84" stroke="#111" fill="none" stroke-width="2.6">
+    <circle cx="50" cy="50" r="36"/>
+    <text x="50" y="58" text-anchor="middle" font-size="22" font-family="serif" font-weight="700" fill="#111" stroke="none">VAR</text>
+  </svg>`,
+  // Q19: PF
+  q19: `<svg viewBox="0 0 100 100" width="84" height="84" stroke="#111" fill="none" stroke-width="2.6">
+    <circle cx="50" cy="50" r="36"/>
+    <text x="50" y="59" text-anchor="middle" font-size="26" font-family="serif" font-weight="700" fill="#111" stroke="none">PF</text>
+  </svg>`,
+  // Q20: V
+  q20: `<svg viewBox="0 0 100 100" width="84" height="84" stroke="#111" fill="none" stroke-width="2.6">
+    <circle cx="50" cy="50" r="36"/>
+    <text x="50" y="61" text-anchor="middle" font-size="32" font-family="serif" font-weight="700" fill="#111" stroke="none">V</text>
+  </svg>`,
+  // Q21 options: 電解質電容器
+  q21_1: `<svg viewBox="0 0 100 90" width="84" height="76" stroke="#111" fill="none" stroke-width="2.8">
+    <line x1="50" y1="8" x2="50" y2="36"/><line x1="50" y1="54" x2="50" y2="82"/>
+    <rect x="20" y="36" width="60" height="18"/>
+    <line x1="28" y1="54" x2="40" y2="36"/><line x1="42" y1="54" x2="54" y2="36"/><line x1="56" y1="54" x2="68" y2="36"/>
+    <text x="68" y="28" font-size="18" font-weight="700" fill="#111" stroke="none">+</text>
+    <text x="68" y="74" font-size="20" font-weight="700" fill="#111" stroke="none">−</text>
+  </svg>`,
+  q21_2: `<svg viewBox="0 0 90 90" width="76" height="76" stroke="#111" fill="none" stroke-width="2.8" stroke-linecap="round">
+    <line x1="45" y1="10" x2="45" y2="38"/>
+    <path d="M22,30 Q45,48 68,30"/>
+    <line x1="20" y1="52" x2="70" y2="52"/>
+    <line x1="45" y1="52" x2="45" y2="80"/>
+  </svg>`,
+  q21_3: `<svg viewBox="0 0 90 90" width="76" height="76" stroke="#111" fill="none" stroke-width="2.8" stroke-linecap="round">
+    <line x1="45" y1="10" x2="45" y2="38"/>
+    <line x1="20" y1="38" x2="70" y2="38"/>
+    <path d="M22,60 Q45,42 68,60"/>
+    <line x1="45" y1="51" x2="45" y2="80"/>
+  </svg>`,
+  q21_4: `<svg viewBox="0 0 90 90" width="76" height="76" stroke="#111" fill="none" stroke-width="2.8" stroke-linecap="round">
+    <line x1="45" y1="10" x2="45" y2="38"/>
+    <path d="M22,30 Q45,48 68,30"/>
+    <path d="M22,62 Q45,44 68,62"/>
+    <line x1="45" y1="53" x2="45" y2="80"/>
+  </svg>`,
+  // Q22: 綠色指示燈
+  q22: `<svg viewBox="0 0 100 100" width="84" height="84" stroke="#111" fill="none" stroke-width="2.6">
+    <circle cx="50" cy="50" r="28"/>
+    <line x1="16" y1="16" x2="30" y2="30"/><line x1="84" y1="16" x2="70" y2="30"/>
+    <line x1="16" y1="84" x2="30" y2="70"/><line x1="84" y1="84" x2="70" y2="70"/>
+    <text x="50" y="60" text-anchor="middle" font-size="28" font-family="serif" font-weight="700" fill="#111" stroke="none">G</text>
+  </svg>`,
+  // Q23: 三極單投開關
+  q23: `<svg viewBox="0 0 110 116" width="96" height="100" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round">
+    <line x1="46" y1="8" x2="46" y2="32"/><circle cx="46" cy="40" r="8"/>
+    <circle cx="46" cy="76" r="8"/><line x1="46" y1="84" x2="46" y2="108"/>
+    <line x1="51" y1="70" x2="82" y2="32"/>
+    <line x1="58" y1="44" x2="74" y2="54"/><line x1="63" y1="38" x2="79" y2="48"/><line x1="68" y1="32" x2="84" y2="42"/>
+  </svg>`,
+  // Q24 options: 雙極雙投開關
+  q24_1: `<svg viewBox="0 0 150 76" width="132" height="66" stroke="#111" fill="none" stroke-width="2.4" stroke-linecap="round">
+    <line x1="10" y1="22" x2="48" y2="22"/><circle cx="55" cy="22" r="6"/><circle cx="95" cy="22" r="6"/><line x1="101" y1="22" x2="140" y2="22"/><line x1="89" y1="20" x2="60" y2="10"/>
+    <line x1="10" y1="54" x2="48" y2="54"/><circle cx="55" cy="54" r="6"/><circle cx="95" cy="54" r="6"/><line x1="101" y1="54" x2="140" y2="54"/><line x1="89" y1="52" x2="60" y2="42"/>
+  </svg>`,
+  q24_2: `<svg viewBox="0 0 150 64" width="132" height="56" stroke="#111" fill="none" stroke-width="2.4" stroke-linecap="round">
+    <line x1="10" y1="36" x2="48" y2="36"/><circle cx="55" cy="36" r="6"/><circle cx="95" cy="36" r="6"/><line x1="101" y1="36" x2="140" y2="36"/><line x1="89" y1="34" x2="60" y2="22"/>
+  </svg>`,
+  q24_3: `<svg viewBox="0 0 150 76" width="132" height="66" stroke="#111" fill="none" stroke-width="2.4" stroke-linecap="round">
+    <line x1="12" y1="20" x2="40" y2="20"/><circle cx="46" cy="20" r="6"/><circle cx="104" cy="20" r="6"/><line x1="110" y1="20" x2="138" y2="20"/>
+    <line x1="12" y1="56" x2="40" y2="56"/><circle cx="46" cy="56" r="6"/><circle cx="104" cy="56" r="6"/><line x1="110" y1="56" x2="138" y2="56"/>
+    <line x1="56" y1="20" x2="94" y2="20" stroke-dasharray="6,5"/><line x1="56" y1="56" x2="94" y2="56" stroke-dasharray="6,5"/>
+    <line x1="51" y1="24" x2="99" y2="52"/><line x1="51" y1="52" x2="99" y2="24"/>
+  </svg>`,
+  q24_4: `<svg viewBox="0 0 160 80" width="140" height="70" stroke="#111" fill="none" stroke-width="2.4" stroke-linecap="round">
+    <line x1="10" y1="24" x2="36" y2="24"/><circle cx="42" cy="24" r="6"/><circle cx="78" cy="24" r="6"/><circle cx="116" cy="24" r="6"/><line x1="122" y1="24" x2="150" y2="24"/><line x1="72" y1="22" x2="44" y2="10"/>
+    <line x1="10" y1="58" x2="36" y2="58"/><circle cx="42" cy="58" r="6"/><circle cx="78" cy="58" r="6"/><circle cx="116" cy="58" r="6"/><line x1="122" y1="58" x2="150" y2="58"/><line x1="72" y1="56" x2="44" y2="44"/>
+    <line x1="58" y1="16" x2="58" y2="50" stroke-dasharray="5,4"/>
+  </svg>`,
+  // Q25: 按鈕開關 a 接點
+  q25: `<svg viewBox="0 0 180 72" width="170" height="68" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round">
+    <line x1="15" y1="52" x2="56" y2="52"/><circle cx="64" cy="52" r="8"/>
+    <circle cx="116" cy="52" r="8"/><line x1="124" y1="52" x2="165" y2="52"/>
+    <line x1="56" y1="32" x2="124" y2="32"/><line x1="90" y1="12" x2="90" y2="32"/>
+  </svg>`,
+  // Q26: 斷電延時復歸電驛 a 接點
+  q26: `<svg viewBox="0 0 110 120" width="96" height="106" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="42" y1="8" x2="42" y2="34"/><circle cx="42" cy="42" r="8"/>
+    <circle cx="42" cy="78" r="8"/><line x1="42" y1="86" x2="42" y2="112"/>
+    <line x1="68" y1="30" x2="68" y2="90"/>
+    <polyline points="68,48 48,60 68,72"/>
+  </svg>`,
+  // Q27: 熱動 a 接點
+  q27: `<svg viewBox="0 0 110 120" width="96" height="106" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round">
+    <line x1="42" y1="8" x2="42" y2="34"/><circle cx="42" cy="42" r="8"/>
+    <circle cx="42" cy="78" r="8"/><line x1="42" y1="86" x2="42" y2="112"/>
+    <line x1="68" y1="30" x2="68" y2="90"/>
+    <line x1="58" y1="50" x2="78" y2="70"/><line x1="78" y1="50" x2="58" y2="70"/>
+  </svg>`,
+  // Q28: 殘留接點
+  q28: `<svg viewBox="0 0 180 76" width="170" height="72" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="15" y1="54" x2="56" y2="54"/><circle cx="64" cy="54" r="8"/>
+    <circle cx="116" cy="54" r="8"/><line x1="124" y1="54" x2="165" y2="54"/>
+    <line x1="56" y1="36" x2="124" y2="36"/>
+    <polyline points="90,36 90,14 102,24"/>
+  </svg>`,
+  // Q29 options & Q30
+  q29_1: `<svg viewBox="0 0 150 68" width="134" height="60" stroke="#111" fill="none" stroke-width="2.4">
+    <line x1="12" y1="48" x2="46" y2="48"/><circle cx="53" cy="48" r="7"/>
+    <circle cx="97" cy="48" r="7"/><line x1="104" y1="48" x2="138" y2="48"/>
+    <rect x="48" y="20" width="54" height="12"/>
+  </svg>`,
+  q29_2: `<svg viewBox="0 0 150 68" width="134" height="60" stroke="#111" fill="none" stroke-width="2.4">
+    <line x1="12" y1="48" x2="46" y2="48"/><circle cx="53" cy="48" r="7"/>
+    <circle cx="97" cy="48" r="7"/><line x1="104" y1="48" x2="138" y2="48"/>
+    <line x1="46" y1="30" x2="104" y2="30" stroke-width="2.8"/>
+  </svg>`,
+  q29_3: `<svg viewBox="0 0 150 68" width="134" height="60" stroke="#111" fill="none" stroke-width="2.4">
+    <line x1="12" y1="30" x2="46" y2="30"/><circle cx="53" cy="30" r="7"/>
+    <circle cx="97" cy="30" r="7"/><line x1="104" y1="30" x2="138" y2="30"/>
+    <rect x="48" y="37" width="54" height="12"/>
+  </svg>`,
+  q29_4: `<svg viewBox="0 0 150 68" width="134" height="60" stroke="#111" fill="none" stroke-width="2.4">
+    <line x1="12" y1="32" x2="46" y2="32"/><circle cx="53" cy="32" r="7"/>
+    <circle cx="97" cy="32" r="7"/><line x1="104" y1="32" x2="138" y2="32"/>
+    <line x1="46" y1="39" x2="104" y2="39" stroke-width="2.8"/>
+  </svg>`,
+  // Q36: 按鈕開關接點 (複合)
+  q36: `<svg viewBox="0 0 200 92" width="188" height="86" stroke="#111" fill="none" stroke-width="2.5">
+    <line x1="16" y1="24" x2="72" y2="24"/><circle cx="80" cy="24" r="8"/><circle cx="120" cy="24" r="8"/><line x1="128" y1="24" x2="184" y2="24"/>
+    <line x1="74" y1="33" x2="126" y2="33"/><line x1="100" y1="14" x2="100" y2="33"/>
+    <line x1="16" y1="68" x2="72" y2="68"/><circle cx="80" cy="68" r="8"/><circle cx="120" cy="68" r="8"/><line x1="128" y1="68" x2="184" y2="68"/>
+  </svg>`,
+  // Q37: 積熱電驛 TH-RY
+  q37: `<svg viewBox="0 0 190 80" width="180" height="76" stroke="#111" fill="none" stroke-width="2.5" stroke-linejoin="round">
+    <polyline points="14,48 52,48 52,20 72,20 72,70 92,70 92,48 130,48"/>
+    <text x="94" y="34" font-size="22" font-family="serif" font-weight="700" fill="#111" stroke="none">TH-RY</text>
+  </svg>`,
+  // Q38: 電磁開關 b 接點
+  q38: `<svg viewBox="0 0 180 74" width="170" height="70" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round">
+    <line x1="20" y1="38" x2="74" y2="38"/><line x1="106" y1="38" x2="160" y2="38"/>
+    <line x1="74" y1="14" x2="74" y2="62"/><line x1="106" y1="14" x2="106" y2="62"/>
+    <line x1="60" y1="62" x2="120" y2="12"/>
+  </svg>`,
+  // Q39 options: 變壓器
+  q39_1: `<svg viewBox="0 0 150 74" width="132" height="64" stroke="#111" fill="none" stroke-width="2.4" stroke-linecap="round">
+    <path d="M12,42 L36,42 C36,24 62,24 62,42 C62,54 50,54 50,42 C50,24 82,24 82,42 C82,54 70,54 70,42 C70,24 102,24 102,42 L138,42"/>
+    <line x1="36" y1="64" x2="108" y2="14" stroke-width="2.6"/>
+    <polygon points="112,11 96,15 103,24" fill="#111" stroke="none"/>
+  </svg>`,
+  q39_2: `<svg viewBox="0 0 150 80" width="132" height="70" stroke="#111" fill="none" stroke-width="2.2" stroke-linecap="round">
+    <path d="M12,18 L30,18 C34,32 54,32 54,14 C54,4 44,4 44,14 C44,32 76,32 76,14 C76,4 66,4 66,14 C66,32 98,32 98,14 C98,4 88,4 88,14 C88,32 114,32 118,18 L138,18"/>
+    <line x1="26" y1="37" x2="124" y2="37"/><line x1="26" y1="45" x2="124" y2="45"/>
+    <path d="M12,62 L30,62 C34,48 54,48 54,66 C54,76 44,76 44,66 C44,48 76,48 76,66 C76,76 66,76 66,66 C66,48 98,48 98,66 C98,76 88,76 88,66 C88,48 114,48 118,62 L138,62"/>
+  </svg>`,
+  q39_3: `<svg viewBox="0 0 150 74" width="132" height="64" stroke="#111" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="12,40 36,40 44,26 56,54 68,26 80,54 92,26 104,54 112,40 138,40"/>
+    <line x1="48" y1="64" x2="96" y2="12" stroke-width="2.6"/>
+    <polygon points="100,8 85,15 94,23" fill="#111" stroke="none"/>
+  </svg>`,
+  q39_4: `<svg viewBox="0 0 150 74" width="132" height="64" stroke="#111" fill="none" stroke-width="2.4" stroke-linecap="round">
+    <line x1="34" y1="22" x2="114" y2="22" stroke-width="2.8"/>
+    <path d="M12,46 L36,46 C36,28 62,28 62,46 C62,58 52,58 52,46 C52,28 80,28 80,46 C80,58 70,58 70,46 C70,28 98,28 98,46 C98,58 88,58 88,46 C88,28 112,28 114,46 L138,46"/>
+  </svg>`,
+  // Q40: 可調自耦變壓器
+  q40: `<svg viewBox="0 0 190 100" width="180" height="94" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round">
+    <line x1="22" y1="14" x2="88" y2="14"/>
+    <line x1="22" y1="86" x2="164" y2="86"/>
+    <path d="M88,14 C104,14 104,32 88,32 C76,32 76,22 88,22 C104,22 104,48 88,48 C76,48 76,38 88,38 C104,38 104,66 88,66 C76,66 76,56 88,56 C104,56 104,86 88,86"/>
+    <line x1="164" y1="50" x2="104" y2="50"/>
+    <polygon points="98,50 114,42 114,58" fill="#111" stroke="none"/>
+  </svg>`,
+  // Q41: 穩壓二極體 (Zener)
+  q41: `<svg viewBox="0 0 180 80" width="170" height="76" stroke="#111" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="22" y1="40" x2="68" y2="40"/><line x1="108" y1="40" x2="158" y2="40"/>
+    <polygon points="68,40 108,18 108,62"/>
+    <polyline points="54,10 68,18 68,62 82,70"/>
+  </svg>`,
+  // Q42: 保險絲
+  q42: `<svg viewBox="0 0 180 68" width="170" height="64" stroke="#111" fill="none" stroke-width="2.6">
+    <line x1="18" y1="34" x2="54" y2="34"/><line x1="126" y1="34" x2="162" y2="34"/>
+    <rect x="54" y="16" width="72" height="36"/>
+    <line x1="54" y1="52" x2="126" y2="16"/>
+  </svg>`,
+  // Q43: 接地
+  q43: `<svg viewBox="0 0 130 110" width="116" height="98" stroke="#111" fill="none" stroke-width="2.8" stroke-linecap="round">
+    <line x1="65" y1="10" x2="65" y2="66"/>
+    <line x1="32" y1="66" x2="98" y2="66"/>
+    <line x1="32" y1="66" x2="16" y2="98"/><line x1="65" y1="66" x2="49" y2="98"/><line x1="98" y1="66" x2="82" y2="98"/>
+  </svg>`,
+  // Q44: 比流器 K M L
+  q44: `<svg viewBox="0 0 200 76" width="188" height="72" stroke="#111" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="24" y1="32" x2="176" y2="32"/>
+    <polyline points="46,64 46,44 62,14 78,48 94,14 110,44 110,64"/>
+    <text x="18" y="64" font-size="22" font-weight="700" fill="#111" stroke="none">K</text>
+    <text x="122" y="64" font-size="22" font-weight="700" fill="#111" stroke="none">L</text>
+  </svg>`,
+  // Q45: PNP 電晶體
+  q45: `<svg viewBox="0 0 130 110" width="118" height="100" stroke="#111" fill="none" stroke-width="2.8" stroke-linecap="round">
+    <circle cx="72" cy="54" r="34"/>
+    <line x1="16" y1="54" x2="54" y2="54"/>
+    <line x1="54" y1="30" x2="54" y2="78"/>
+    <line x1="54" y1="42" x2="90" y2="22"/><line x1="90" y1="22" x2="90" y2="8"/>
+    <line x1="54" y1="66" x2="90" y2="86"/><line x1="90" y1="86" x2="90" y2="102"/>
+    <polygon points="56,67 74,69 68,81" fill="#111" stroke="none"/>
+  </svg>`,
+  // Q46: 四孔二位氣壓控制閥
+  q46: `<svg viewBox="0 0 260 120" width="246" height="114" stroke="#111" fill="none" stroke-width="2.2">
+    <text x="10" y="66" font-size="18" font-weight="700" fill="#111" stroke="none">Z</text>
+    <line x1="28" y1="60" x2="64" y2="60"/>
+    <polygon points="64,50 82,60 64,70"/>
+    <rect x="82" y="24" width="160" height="72"/>
+    <line x1="162" y1="24" x2="162" y2="96"/>
+    <text x="98" y="18" font-size="17" font-weight="700" fill="#111" stroke="none">A</text>
+    <text x="138" y="18" font-size="17" font-weight="700" fill="#111" stroke="none">B</text>
+    <text x="98" y="114" font-size="17" font-weight="700" fill="#111" stroke="none">P</text>
+    <text x="138" y="114" font-size="17" font-weight="700" fill="#111" stroke="none">R</text>
+    <line x1="104" y1="96" x2="104" y2="30"/><polygon points="104,24 99,36 109,36" fill="#111" stroke="none"/>
+    <line x1="144" y1="24" x2="144" y2="90"/><polygon points="144,96 139,84 149,84" fill="#111" stroke="none"/>
+    <line x1="180" y1="96" x2="222" y2="30"/><polygon points="225,25 215,32 223,37" fill="#111" stroke="none"/>
+    <line x1="180" y1="24" x2="222" y2="90"/><polygon points="225,95 223,83 215,88" fill="#111" stroke="none"/>
+  </svg>`,
+  // Q47 options (通電開始計時、計時到斷開)
+  q47_1: `<svg viewBox="0 0 80 116" width="66" height="96" stroke="#111" fill="none" stroke-width="2.4">
+    <line x1="44" y1="8" x2="44" y2="30"/><circle cx="44" cy="38" r="8"/>
+    <circle cx="44" cy="78" r="8"/><line x1="44" y1="86" x2="44" y2="108"/>
+    <line x1="36" y1="38" x2="36" y2="78"/>
+    <polygon points="36,48 48,58 36,68 24,58"/>
+  </svg>`,
+  q47_2: `<svg viewBox="0 0 80 116" width="66" height="96" stroke="#111" fill="none" stroke-width="2.4" stroke-linejoin="round">
+    <line x1="44" y1="8" x2="44" y2="30"/><circle cx="44" cy="38" r="8"/>
+    <circle cx="44" cy="78" r="8"/><line x1="44" y1="86" x2="44" y2="108"/>
+    <line x1="36" y1="38" x2="36" y2="78"/>
+    <polyline points="36,49 48,58 36,67"/>
+  </svg>`,
+  q47_3: `<svg viewBox="0 0 80 116" width="66" height="96" stroke="#111" fill="none" stroke-width="2.4" stroke-linejoin="round">
+    <line x1="44" y1="8" x2="44" y2="30"/><circle cx="44" cy="38" r="8"/>
+    <circle cx="44" cy="78" r="8"/><line x1="44" y1="86" x2="44" y2="108"/>
+    <line x1="36" y1="38" x2="36" y2="78"/>
+    <polyline points="36,49 24,58 36,67"/>
+  </svg>`,
+  q47_4: `<svg viewBox="0 0 80 116" width="66" height="96" stroke="#111" fill="none" stroke-width="2.4">
+    <line x1="44" y1="8" x2="44" y2="30"/><circle cx="44" cy="38" r="8"/>
+    <circle cx="44" cy="78" r="8"/><line x1="44" y1="86" x2="44" y2="108"/>
+    <rect x="24" y="34" width="12" height="48"/>
+  </svg>`,
+  // Q48 options (限制開關 LS b 接點)
+  q48_1: `<svg viewBox="0 0 150 68" width="132" height="60" stroke="#111" fill="none" stroke-width="2.3" stroke-linejoin="round">
+    <line x1="12" y1="48" x2="44" y2="48"/><circle cx="52" cy="48" r="8"/>
+    <circle cx="98" cy="48" r="8"/><line x1="106" y1="48" x2="138" y2="48"/>
+    <line x1="48" y1="32" x2="102" y2="32"/><polyline points="68,32 75,14 82,32"/>
+  </svg>`,
+  q48_2: `<svg viewBox="0 0 150 68" width="132" height="60" stroke="#111" fill="none" stroke-width="2.3">
+    <line x1="12" y1="48" x2="44" y2="48"/><circle cx="52" cy="48" r="8"/>
+    <circle cx="98" cy="48" r="8"/><line x1="106" y1="48" x2="138" y2="48"/>
+    <rect x="50" y="18" width="50" height="12"/>
+  </svg>`,
+  q48_3: `<svg viewBox="0 0 150 68" width="132" height="60" stroke="#111" fill="none" stroke-width="2.3" stroke-linejoin="round">
+    <line x1="12" y1="26" x2="44" y2="26"/><circle cx="52" cy="26" r="8"/>
+    <circle cx="98" cy="26" r="8"/><line x1="106" y1="26" x2="138" y2="26"/>
+    <line x1="50" y1="35" x2="100" y2="35"/><polyline points="68,35 75,54 82,35"/>
+  </svg>`,
+  q48_4: `<svg viewBox="0 0 150 68" width="132" height="60" stroke="#111" fill="none" stroke-width="2.3">
+    <line x1="12" y1="26" x2="44" y2="26"/><circle cx="52" cy="26" r="8"/>
+    <circle cx="98" cy="26" r="8"/><line x1="106" y1="26" x2="138" y2="26"/>
+    <rect x="48" y="34" width="54" height="12"/>
+  </svg>`,
+  // Q49: 積熱過載保護電驛常開接點 (IEC)
+  q49: `<svg viewBox="0 0 210 80" width="200" height="76" stroke="#111" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="44" x2="82" y2="44"/>
+    <line x1="122" y1="44" x2="192" y2="44"/>
+    <line x1="122" y1="44" x2="84" y2="66"/>
+    <polyline points="103,55 103,44 94,44 94,30 103,30 103,14"/>
+  </svg>`,
+  // Q50: 電磁接觸器輔助常閉接點 KM
+  q50: `<svg viewBox="0 0 130 110" width="118" height="100" stroke="#111" fill="none" stroke-width="2.4" stroke-linecap="round">
+    <polyline points="42,12 42,46 58,46"/>
+    <line x1="42" y1="98" x2="42" y2="74"/><line x1="42" y1="74" x2="54" y2="38"/>
+    <text x="64" y="42" font-size="22" font-family="serif" font-weight="700" fill="#111" stroke="none">KM</text>
+  </svg>`,
+  // Q51: 限時電驛線圈 (IEC)
+  q51: `<svg viewBox="0 0 150 110" width="138" height="102" stroke="#111" fill="none" stroke-width="2.6">
+    <line x1="75" y1="8" x2="75" y2="34"/><line x1="75" y1="76" x2="75" y2="102"/>
+    <rect x="26" y="34" width="98" height="42"/>
+    <line x1="56" y1="34" x2="56" y2="76"/>
+    <line x1="26" y1="34" x2="56" y2="76"/><line x1="56" y1="34" x2="26" y2="76"/>
+  </svg>`,
+  // Q52: 限時電驛通電延時常開接點 (IEC)
+  q52: `<svg viewBox="0 0 110 114" width="96" height="100" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round">
+    <line x1="68" y1="8" x2="68" y2="42"/>
+    <line x1="68" y1="76" x2="68" y2="106"/>
+    <line x1="68" y1="76" x2="56" y2="38"/>
+    <line x1="30" y1="53" x2="62" y2="53"/><line x1="30" y1="61" x2="62" y2="61"/>
+    <path d="M40,42 C24,44 24,70 40,72"/>
+  </svg>`,
+  // Q53: 限時電驛通電延時常閉接點 (IEC)
+  q53: `<svg viewBox="0 0 110 114" width="96" height="100" stroke="#111" fill="none" stroke-width="2.6" stroke-linecap="round">
+    <polyline points="56,8 56,42 74,42"/>
+    <line x1="56" y1="76" x2="56" y2="106"/>
+    <line x1="56" y1="76" x2="68" y2="36"/>
+    <line x1="30" y1="53" x2="62" y2="53"/><line x1="30" y1="61" x2="62" y2="61"/>
+    <path d="M40,42 C24,44 24,70 40,72"/>
+  </svg>`,
+  // Q54: 機械連鎖 KM1 KM2
+  q54: `<svg viewBox="0 0 320 96" width="300" height="90" stroke="#111" fill="none" stroke-width="2">
+    <text x="10" y="32" font-size="15" font-family="serif" fill="#111" stroke="none">KM1</text>
+    <text x="180" y="32" font-size="15" font-family="serif" fill="#111" stroke="none">KM2</text>
+    <g id="p1">
+      <line x1="48" y1="8" x2="48" y2="34"/><circle cx="48" cy="36" r="2.8"/>
+      <line x1="48" y1="66" x2="48" y2="88"/><line x1="48" y1="66" x2="40" y2="38"/>
+      <line x1="88" y1="8" x2="88" y2="34"/><circle cx="88" cy="36" r="2.8"/>
+      <line x1="88" y1="66" x2="88" y2="88"/><line x1="88" y1="66" x2="80" y2="38"/>
+      <line x1="128" y1="8" x2="128" y2="34"/><circle cx="128" cy="36" r="2.8"/>
+      <line x1="128" y1="66" x2="128" y2="88"/><line x1="128" y1="66" x2="120" y2="38"/>
+    </g>
+    <g id="p2">
+      <line x1="220" y1="8" x2="220" y2="34"/><circle cx="220" cy="36" r="2.8"/>
+      <line x1="220" y1="66" x2="220" y2="88"/><line x1="220" y1="66" x2="212" y2="38"/>
+      <line x1="260" y1="8" x2="260" y2="34"/><circle cx="260" cy="36" r="2.8"/>
+      <line x1="260" y1="66" x2="260" y2="88"/><line x1="260" y1="66" x2="252" y2="38"/>
+      <line x1="300" y1="8" x2="300" y2="34"/><circle cx="300" cy="36" r="2.8"/>
+      <line x1="300" y1="66" x2="300" y2="88"/><line x1="300" y1="66" x2="292" y2="38"/>
+    </g>
+    <line x1="44" y1="52" x2="162" y2="52" stroke-dasharray="8,6"/>
+    <polygon points="163,46 177,46 170,58" fill="#fff"/>
+    <line x1="178" y1="52" x2="296" y2="52" stroke-dasharray="8,6"/>
+  </svg>`,
+  // Q55 & Q57: 電動機保護斷路器 IEC
+  q55: `<svg viewBox="0 0 250 162" width="234" height="152" stroke="#111" fill="none" stroke-width="1.9">
+    <polyline points="20,40 12,40 12,68 4,68"/>
+    <line x1="12" y1="54" x2="40" y2="54" stroke-dasharray="7,5"/>
+    <rect x="40" y="38" width="32" height="32"/><line x1="40" y1="54" x2="72" y2="54"/><line x1="56" y1="38" x2="56" y2="70"/>
+    <line x1="72" y1="54" x2="188" y2="54" stroke-dasharray="8,6"/>
+    <polyline points="56,70 56,118 90,118" stroke-dasharray="8,5"/>
+    <polyline points="56,118 56,146 90,146" stroke-dasharray="8,5"/>
+    <text x="108" y="20" font-size="15" font-family="serif" fill="#111" stroke="none">R</text>
+    <text x="150" y="20" font-size="15" font-family="serif" fill="#111" stroke="none">S</text>
+    <text x="192" y="20" font-size="15" font-family="serif" fill="#111" stroke="none">T</text>
+    <g>
+      <line x1="100" y1="12" x2="100" y2="38"/><line x1="94" y1="38" x2="106" y2="38"/><line x1="95" y1="24" x2="105" y2="34"/><line x1="105" y1="24" x2="95" y2="34"/>
+      <line x1="100" y1="74" x2="90" y2="42"/><line x1="100" y1="74" x2="100" y2="110"/>
+      <line x1="142" y1="12" x2="142" y2="38"/><line x1="136" y1="38" x2="148" y2="38"/><line x1="137" y1="24" x2="147" y2="34"/><line x1="147" y1="24" x2="137" y2="34"/>
+      <line x1="142" y1="74" x2="132" y2="42"/><line x1="142" y1="74" x2="142" y2="110"/>
+      <line x1="184" y1="12" x2="184" y2="38"/><line x1="178" y1="38" x2="190" y2="38"/><line x1="179" y1="24" x2="189" y2="34"/><line x1="189" y1="24" x2="179" y2="34"/>
+      <line x1="184" y1="74" x2="174" y2="42"/><line x1="184" y1="74" x2="184" y2="110"/>
+    </g>
+    <rect x="90" y="96" width="126" height="60"/>
+    <line x1="132" y1="96" x2="132" y2="156"/><line x1="174" y1="96" x2="174" y2="156"/>
+    <line x1="90" y1="134" x2="216" y2="134"/>
+    <polyline points="100,110 114,110 114,124 100,124 100,134"/>
+    <polyline points="142,110 156,110 156,124 142,124 142,134"/>
+    <polyline points="184,110 198,110 198,124 184,124 184,134"/>
+    <text x="111" y="151" text-anchor="middle" font-size="16" font-family="serif" fill="#111" stroke="none">I &gt;</text>
+    <text x="153" y="151" text-anchor="middle" font-size="16" font-family="serif" fill="#111" stroke="none">I &gt;</text>
+    <text x="195" y="151" text-anchor="middle" font-size="16" font-family="serif" fill="#111" stroke="none">I &gt;</text>
+  </svg>`,
+  // Q56 options (閃爍電驛 a 接點)
+  q56_1: `<svg viewBox="0 0 150 66" width="132" height="58" stroke="#111" fill="none" stroke-width="2.3" stroke-linejoin="round">
+    <line x1="12" y1="46" x2="44" y2="46"/><circle cx="52" cy="46" r="8"/>
+    <circle cx="98" cy="46" r="8"/><line x1="106" y1="46" x2="138" y2="46"/>
+    <line x1="48" y1="30" x2="102" y2="30"/><polyline points="68,30 75,12 82,30"/>
+  </svg>`,
+  q56_2: `<svg viewBox="0 0 150 56" width="132" height="50" stroke="#111" fill="none" stroke-width="2.3" stroke-linejoin="round">
+    <line x1="12" y1="30" x2="44" y2="30"/><circle cx="52" cy="30" r="8"/>
+    <circle cx="98" cy="30" r="8"/><line x1="106" y1="30" x2="138" y2="30"/>
+    <line x1="50" y1="21" x2="100" y2="21"/><polyline points="69,21 75,36 81,21"/>
+  </svg>`,
+  q56_3: `<svg viewBox="0 0 150 68" width="132" height="60" stroke="#111" fill="none" stroke-width="2.3" stroke-linejoin="round">
+    <line x1="12" y1="48" x2="44" y2="48"/><circle cx="52" cy="48" r="8"/>
+    <circle cx="98" cy="48" r="8"/><line x1="106" y1="48" x2="138" y2="48"/>
+    <line x1="48" y1="30" x2="102" y2="30"/>
+    <polygon points="75,10 86,30 75,48 64,30"/>
+  </svg>`,
+  q56_4: `<svg viewBox="0 0 150 66" width="132" height="58" stroke="#111" fill="none" stroke-width="2.3" stroke-linejoin="round">
+    <line x1="12" y1="24" x2="44" y2="24"/><circle cx="52" cy="24" r="8"/>
+    <circle cx="98" cy="24" r="8"/><line x1="106" y1="24" x2="138" y2="24"/>
+    <line x1="50" y1="33" x2="100" y2="33"/><polyline points="68,33 75,52 82,33"/>
+  </svg>`,
+  // Q58: 五口三位中位全閉並附手動開關
+  q58: `<svg viewBox="0 0 300 92" width="284" height="86" stroke="#111" fill="none" stroke-width="1.9">
+    <rect x="6" y="42" width="28" height="12"/><rect x="6" y="60" width="28" height="14"/><line x1="14" y1="74" x2="28" y2="60"/>
+    <rect x="34" y="36" width="26" height="38"/><polyline points="34,36 48,55 34,74"/>
+    <rect x="60" y="18" width="180" height="56"/>
+    <line x1="120" y1="18" x2="120" y2="74"/><line x1="180" y1="18" x2="180" y2="74"/>
+    <line x1="74" y1="18" x2="74" y2="68"/><polygon points="74,74 70,63 78,63" fill="#111" stroke="none"/>
+    <line x1="90" y1="74" x2="102" y2="24"/><polygon points="104,18 96,28 105,30" fill="#111" stroke="none"/>
+    <line x1="105" y1="74" x2="105" y2="64"/><line x1="99" y1="64" x2="111" y2="64"/>
+    <line x1="136" y1="8" x2="136" y2="28"/><line x1="130" y1="28" x2="142" y2="28"/>
+    <line x1="164" y1="8" x2="164" y2="28"/><line x1="158" y1="28" x2="170" y2="28"/>
+    <line x1="134" y1="84" x2="134" y2="64"/><line x1="128" y1="64" x2="140" y2="64"/>
+    <line x1="150" y1="84" x2="150" y2="64"/><line x1="144" y1="64" x2="156" y2="64"/>
+    <line x1="166" y1="84" x2="166" y2="64"/><line x1="160" y1="64" x2="172" y2="64"/>
+    <line x1="224" y1="18" x2="224" y2="68"/><polygon points="224,74 220,63 228,63" fill="#111" stroke="none"/>
+    <line x1="208" y1="74" x2="196" y2="24"/><polygon points="194,18 193,30 202,28" fill="#111" stroke="none"/>
+    <line x1="194" y1="74" x2="194" y2="64"/><line x1="188" y1="64" x2="200" y2="64"/>
+    <rect x="240" y="36" width="26" height="38"/><polyline points="266,36 252,55 266,74"/>
+    <rect x="266" y="42" width="28" height="12"/><rect x="266" y="60" width="28" height="14"/><line x1="272" y1="60" x2="286" y2="74"/>
+  </svg>`,
+  // Q59: 五口二位自動復歸
+  q59: `<svg viewBox="0 0 240 84" width="228" height="80" stroke="#111" fill="none" stroke-width="1.9">
+    <rect x="6" y="38" width="28" height="12"/><rect x="6" y="56" width="28" height="14"/><line x1="14" y1="70" x2="28" y2="56"/>
+    <rect x="34" y="32" width="26" height="38"/><polyline points="34,32 48,51 34,70"/>
+    <rect x="60" y="14" width="120" height="56"/>
+    <line x1="120" y1="14" x2="120" y2="70"/>
+    <line x1="74" y1="14" x2="74" y2="64"/><polygon points="74,70 70,59 78,59" fill="#111" stroke="none"/>
+    <line x1="90" y1="70" x2="102" y2="20"/><polygon points="104,14 96,24 105,26" fill="#111" stroke="none"/>
+    <line x1="105" y1="70" x2="105" y2="60"/><line x1="99" y1="60" x2="111" y2="60"/>
+    <line x1="164" y1="14" x2="164" y2="64"/><polygon points="164,70 160,59 168,59" fill="#111" stroke="none"/>
+    <line x1="148" y1="70" x2="136" y2="20"/><polygon points="134,14 133,26 142,24" fill="#111" stroke="none"/>
+    <line x1="134" y1="70" x2="134" y2="60"/><line x1="128" y1="60" x2="140" y2="60"/>
+    <polyline points="180,44 188,26 196,56 204,26 212,56 220,26 228,56 234,42"/>
+  </svg>`,
+  // Q60: 三相三線△接法，一線（相）接地
+  q60: `<svg viewBox="0 0 150 104" width="136" height="94" stroke="#111" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="70,12 24,68 112,68"/>
+    <line x1="106" y1="68" x2="106" y2="82"/>
+    <line x1="88" y1="82" x2="124" y2="82"/><line x1="95" y1="90" x2="117" y2="90"/><line x1="101" y1="97" x2="111" y2="97"/>
+  </svg>`,
+  // Q61: 可變電阻器 (IEC)
+  q61: `<svg viewBox="0 0 180 76" width="170" height="72" stroke="#111" fill="none" stroke-width="3" stroke-linecap="round">
+    <line x1="18" y1="40" x2="52" y2="40"/><line x1="128" y1="40" x2="162" y2="40"/>
+    <rect x="52" y="24" width="76" height="32" rx="4"/>
+    <line x1="58" y1="66" x2="114" y2="12"/>
+    <polygon points="118,8 102,14 111,23" fill="#111" stroke="none"/>
+  </svg>`,
+  // 單元二 Q61: 液面控制器感測棒 E1 E2 E3
+  u2_q61: `<svg viewBox="0 0 220 152" width="210" height="145" stroke="#111" fill="none" stroke-width="2">
+    <polyline points="12,8 12,142 208,142 208,8" stroke-width="5"/>
+    <rect x="34" y="10" width="144" height="28" stroke-dasharray="6,4" stroke-width="1.4"/>
+    <circle cx="48" cy="24" r="5"/><line x1="44" y1="28" x2="52" y2="20"/>
+    <rect x="44" y="29" width="8" height="32" fill="#111"/>
+    <text x="58" y="29" font-size="16" font-family="serif" font-weight="700" fill="#111" stroke="none">E1</text>
+    <circle cx="96" cy="24" r="5"/><line x1="92" y1="28" x2="100" y2="20"/>
+    <rect x="92" y="29" width="8" height="62" fill="#111"/>
+    <text x="106" y="29" font-size="16" font-family="serif" font-weight="700" fill="#111" stroke="none">E2</text>
+    <circle cx="144" cy="24" r="5"/><line x1="140" y1="28" x2="148" y2="20"/>
+    <rect x="140" y="29" width="8" height="98" fill="#111"/>
+    <text x="154" y="29" font-size="16" font-family="serif" font-weight="700" fill="#111" stroke="none">E3</text>
+  </svg>`
+};
+
+/* =========================================================
+   2. 完整題庫資料（單元一 61 題 ＋ 單元二 70 題 ＝ 131 題）
+   ans 為正確選項索引（0=①, 1=②, 2=③, 3=④）
+   ========================================================= */
+const QUESTIONS = [
+  // ===== 單元一：01300 工業配線丙級 工作項目 01：識圖與繪圖 (61題) =====
+  {id:"u1-1",u:1,n:1,ans:0,img:"q1",q:"如下圖所示，IEC 國際標準符號為",opts:["有機械連鎖之電驛線圈","沒有機械連鎖之電驛線圈","接於直流之電驛線圈","接於交流之電驛線圈"]},
+  {id:"u1-2",u:1,n:2,ans:3,img:"q2",q:"如下圖所示，IEC 國際標準符號為",opts:["有機械連鎖之電驛線圈","沒有機械連鎖之電驛線圈","接於直流之電驛線圈","接於交流之電驛線圈"]},
+  {id:"u1-3",u:1,n:3,ans:3,img:"q3",q:"如下圖所示，IEC 國際標準符號為",opts:["有機械連鎖之常閉接點","能延時動作的常閉接點","極限開關的常開接點","極限開關的常閉接點"]},
+  {id:"u1-4",u:1,n:4,ans:1,img:"q4",q:"如下圖所示，IEC 國際標準符號為",opts:["有機械連鎖之常開接點","能延時復歸的常開接點","常開接點","常閉接點"]},
+  {id:"u1-5",u:1,n:5,ans:2,img:"q5",q:"如下圖所示，IEC 國際標準符號為",opts:["有機械連鎖之常開接點","能延時動作的常開接點","按鈕開關的常開接點","按鈕開關的常閉接點"]},
+  {id:"u1-6",u:1,n:6,ans:3,img:"q6",q:"如下圖所示，IEC 國際標準符號為",opts:["有機械連鎖之常閉接點","能延時動作的常閉接點","緊急停止用之常開接點","緊急停止用之常閉接點"]},
+  {id:"u1-7",u:1,n:7,ans:0,img:"q7",q:"如下圖所示，IEC 國際標準符號為",opts:["拉動以啟閉之常閉接點","轉動以啟閉之常閉接點","能延時動作之常閉接點","緊急停止用之常閉接點"]},
+  {id:"u1-8",u:1,n:8,ans:1,img:"q8",q:"如下圖所示，IEC 國際標準符號為",opts:["拉動以啟閉之常開接點","轉動以啟閉之常開接點","能延時動作之常開接點","緊急停止用之常開接點"]},
+  {id:"u1-9",u:1,n:9,ans:3,img:"q9",q:"如下圖所示，IEC 國際標準符號為",opts:["指示燈","電阻","線圈","蜂鳴器"]},
+  {id:"u1-10",u:1,n:10,ans:1,img:"q10",q:"如下圖所示，IEC 國際標準符號為",opts:["蜂鳴器","能閃爍的指示燈","接交流電之電磁鐵","接於交流之電驛線圈"]},
+  {id:"u1-11",u:1,n:11,ans:2,img:"q11",q:"如下圖所示，IEC 國際標準符號為",opts:["指示燈","蜂鳴器","電驛之線圈","栓型保險絲"]},
+  {id:"u1-12",u:1,n:12,ans:3,q:"線圈符號旁加註 TC 者為",opts:["投入線圈","動作線圈","記憶線圈","跳脫線圈"]},
+  {id:"u1-13",u:1,n:13,ans:1,img:"q13",q:"下圖所示之符號為",opts:["電磁電驛線圈","感應電動機","同步電動機","交流電流表"]},
+  {id:"u1-14",u:1,n:14,ans:2,img:"q14",q:"如下圖所示之符號為",opts:["交流電動機","直流電動機","直流發電機","交流發電機"]},
+  {id:"u1-15",u:1,n:15,ans:1,img:"q15",q:"如下圖所示之符號為",opts:["直流發電機","交流發電機","直流電動機","接地電壓表"]},
+  {id:"u1-16",u:1,n:16,ans:0,img:"q16",q:"如下圖所示之符號為",opts:["繞線型感應電動機","鼠籠型感應電動機","感應發電機","同步發電機"]},
+  {id:"u1-17",u:1,n:17,ans:1,optImg:true,q:"零相比流器之符號為",opts:["q17_1","q17_2","q17_3","q17_4"]},
+  {id:"u1-18",u:1,n:18,ans:0,img:"q18",q:"如下圖所示之符號為",opts:["無效功率表","有效功率表","視在電力表","功因表"]},
+  {id:"u1-19",u:1,n:19,ans:2,img:"q19",q:"如下圖所示之符號為",opts:["功率表","瓦時表","功率因數表","無效功因表"]},
+  {id:"u1-20",u:1,n:20,ans:1,img:"q20",q:"如下圖所示之符號為",opts:["電流表","伏特表","功因表","瓦特表"]},
+  {id:"u1-21",u:1,n:21,ans:0,optImg:true,q:"下列符號何者為電解質電容器？",opts:["q21_1","q21_2","q21_3","q21_4"]},
+  {id:"u1-22",u:1,n:22,ans:3,img:"q22",q:"如下圖所示之符號為",opts:["紅色指示燈","白色指示燈","黃色指示燈","綠色指示燈"]},
+  {id:"u1-23",u:1,n:23,ans:2,img:"q23",q:"如下圖所示之符號為",opts:["單極單投開關","三極雙投開關","三極單投開關","單極雙投開關"]},
+  {id:"u1-24",u:1,n:24,ans:3,optImg:true,q:"下列何者為雙極雙投之開關符號？",opts:["q24_1","q24_2","q24_3","q24_4"]},
+  {id:"u1-25",u:1,n:25,ans:2,img:"q25",q:"如下圖所示之符號為",opts:["電磁開關 b 接點","電磁開關 a 接點","按鈕開關 a 接點","按鈕開關 b 接點"]},
+  {id:"u1-26",u:1,n:26,ans:1,img:"q26",q:"如下圖所示之符號為",opts:["通電延時動作電驛 a 接點","斷電延時復歸電驛 a 接點","手動復歸 b 接點","殘留 a 接點"]},
+  {id:"u1-27",u:1,n:27,ans:2,img:"q27",q:"如下圖所示之符號為",opts:["a 接點","b 接點","熱動 a 接點","限時復歸 a 接點"]},
+  {id:"u1-28",u:1,n:28,ans:1,img:"q28",q:"如下圖所示之符號為",opts:["限時動作接點","殘留接點","手捺開關接點","自動復歸接點"]},
+  {id:"u1-29",u:1,n:29,ans:0,optImg:true,q:"限制開關（Limit Switch）之常開接點（N.O）符號為",opts:["q29_1","q29_2","q29_3","q29_4"]},
+  {id:"u1-30",u:1,n:30,ans:1,img:"q29_1",q:"如下圖所示之符號為（  ）之接點。",opts:["按鈕開關","限制開關","光電開關","切換開關"]},
+  {id:"u1-31",u:1,n:31,ans:0,q:"自動電壓調節器之英文縮寫符號為",opts:["AVR","PCB","ACB","OCB"]},
+  {id:"u1-32",u:1,n:32,ans:2,q:"避雷器之英文縮寫為",opts:["RC","SC","LA","TB"]},
+  {id:"u1-33",u:1,n:33,ans:0,q:"接線端子台的英文縮寫符號為",opts:["TB","PB","ACB","COS"]},
+  {id:"u1-34",u:1,n:34,ans:3,q:"限制開關的英文縮寫符號為",opts:["BS","PS","SS","LS"]},
+  {id:"u1-35",u:1,n:35,ans:3,q:"直流的英文縮寫符號為",opts:["AC","BC","CC","DC"]},
+  {id:"u1-36",u:1,n:36,ans:0,img:"q36",q:"如下圖所示之符號為",opts:["按鈕開關接點","限制開關接點","閃爍電驛接點","限時電驛接點"]},
+  {id:"u1-37",u:1,n:37,ans:1,img:"q37",q:"電路圖中，如下圖所示之符號為",opts:["電阻器","積熱電驛","熱敏電阻","輔助電驛"]},
+  {id:"u1-38",u:1,n:38,ans:1,img:"q38",q:"如下圖所示之符號為",opts:["電磁開關 a 接點","電磁開關 b 接點","按鈕開關 a 接點","按鈕開關 b 接點"]},
+  {id:"u1-39",u:1,n:39,ans:1,optImg:true,q:"變壓器之符號為",opts:["q39_1","q39_2","q39_3","q39_4"]},
+  {id:"u1-40",u:1,n:40,ans:1,img:"q40",q:"如下圖所示之符號為",opts:["可調電阻器","可調自耦變壓器","電鈴","蜂鳴器"]},
+  {id:"u1-41",u:1,n:41,ans:3,img:"q41",q:"電子裝置中，如下圖所示之符號表示",opts:["電晶體","整流二極體","放大器","穩壓二極體"]},
+  {id:"u1-42",u:1,n:42,ans:0,img:"q42",q:"如下圖所示之符號為",opts:["保險絲","電阻","線圈","電驛"]},
+  {id:"u1-43",u:1,n:43,ans:0,img:"q43",q:"下圖所示之符號為",opts:["接地","短路","斷路","中性線"]},
+  {id:"u1-44",u:1,n:44,ans:3,img:"q44",q:"如下圖所示之符號為",opts:["驅動線圈","電磁接觸器","磁場線圈","比流器"]},
+  {id:"u1-45",u:1,n:45,ans:3,img:"q45",q:"如下圖所示之符號為",opts:["SCR","UJT","NPN 晶體","PNP 晶體"]},
+  {id:"u1-46",u:1,n:46,ans:0,img:"q46",q:"如下圖所示氣壓控制閥，其型式為",opts:["四孔二位閥","四孔三位閥","五孔二位閥","五孔三位閥"]},
+  {id:"u1-47",u:1,n:47,ans:1,optImg:true,q:"通電開始計時的延時電驛，其計時到接點斷開的接點符號為",opts:["q47_1","q47_2","q47_3","q47_4"]},
+  {id:"u1-48",u:1,n:48,ans:3,optImg:true,q:"限制開關 LS 未受到碰觸時，其內部 b 接點的電路符號為",opts:["q48_1","q48_2","q48_3","q48_4"]},
+  {id:"u1-49",u:1,n:49,ans:2,img:"q49",q:"如下圖所示 IEC 國際標準符號為",opts:["限時動作之常開接點","緊急停止用之常閉接點","積熱過載保護電驛常開接點","轉動以啟閉之常開接點"]},
+  {id:"u1-50",u:1,n:50,ans:2,img:"q50",q:"如下圖所示，IEC 國際標準符號為",opts:["電磁接觸器輔助常開接點","電磁接觸器線圈","電磁接觸器輔助常閉接點","輔助電驛常開接點"]},
+  {id:"u1-51",u:1,n:51,ans:0,img:"q51",q:"如下圖所示，IEC 國際標準符號為",opts:["限時電驛線圈","輔助電驛線圈","指示燈","溫度開關線"]},
+  {id:"u1-52",u:1,n:52,ans:1,img:"q52",q:"如下圖所示，IEC 國際標準符號為",opts:["限時電驛通電延時常閉接點","限時電驛通電延時常開接點","限時電驛斷電延時常閉接點","限時電驛斷電延時常開接點"]},
+  {id:"u1-53",u:1,n:53,ans:0,img:"q53",q:"如下圖所示，IEC 國際標準符號為",opts:["限時電驛通電延時常閉接點","限時電驛通電延時常開接點","限時電驛斷電延時常閉接點","限時電驛斷電延時常開接點"]},
+  {id:"u1-54",u:1,n:54,ans:3,img:"q54",q:"下圖為兩只電磁接觸器（KM1、KM2）主接點符號，中間虛線及▽符號代表兩只電磁接觸器",opts:["通電延時","電器連鎖","斷電延時","機械連鎖"]},
+  {id:"u1-55",u:1,n:55,ans:1,img:"q55",q:"如下圖所示為電動機保護斷路器之 IEC 符號，此斷路器具有下列何保護功能",opts:["短路、延時","短路、過載","延時、過載","跳脫、變頻"]},
+  {id:"u1-56",u:1,n:56,ans:2,optImg:true,q:"閃爍電驛 a 接點的符號為",opts:["q56_1","q56_2","q56_3","q56_4"]},
+  {id:"u1-57",u:1,n:57,ans:2,img:"q55",q:"如下圖所示為電動機保護斷路器之 IEC 符號，其操作方式為",opts:["自動切換自動跳脫","自動切換手動跳脫","手動切換自動跳脫","手動切換手動跳脫"]},
+  {id:"u1-58",u:1,n:58,ans:1,img:"q58",q:"如下圖所示氣壓控制閥，其型式為",opts:["五口三位中位全開並附手動開關","五口三位中位全閉並附手動開關","三口五位中位全閉並附手動開關","三口五位中位全開並附手動開關"]},
+  {id:"u1-59",u:1,n:59,ans:2,img:"q59",q:"如下圖所示氣壓控制閥，其型式為",opts:["二口五位自動復歸","三口五位中位全閉","五口二位自動復歸","五口三位中位全閉"]},
+  {id:"u1-60",u:1,n:60,ans:2,img:"q60",q:"如下圖所示之符號為",opts:["三相三線△接法","三相三線 Y 接法","三相三線△接法，一線（相）接地","三相四線 Y 接法"]},
+  {id:"u1-61",u:1,n:61,ans:0,img:"q61",q:"如下圖根據 IEC 國際標準符號所示為",opts:["可變電阻器","固定電阻器","可調自耦變壓器","變壓器"]},
+
+  // ===== 單元二：01300 工業配線丙級 工作項目 02：電氣器具之裝置 (70題) =====
+  {id:"u2-1",u:2,n:1,ans:2,q:"使用中心沖的作用為",opts:["測距離","鑽孔","定位","攻牙"]},
+  {id:"u2-2",u:2,n:2,ans:1,q:"水平儀的用途為",opts:["劃垂直線","檢查水平度","檢查直角度","劃圓形"]},
+  {id:"u2-3",u:2,n:3,ans:0,q:"在配電盤箱上劃線時，可使用工具為",opts:["石墨筆","銼刀","起子","劃線針"]},
+  {id:"u2-4",u:2,n:4,ans:0,q:"使用鑽床時，調整鑽台高度使鑽頭與材料之距離約",opts:["10～20mm","40～50mm","80～90mm","120～150mm"]},
+  {id:"u2-5",u:2,n:5,ans:1,q:"欲攻 M4 之螺牙，其攻牙前所鑽之孔徑應為",opts:["2.6～2.8φ","3.0～3.4φ","3.6～3.8φ","4.0～4.2φ"]},
+  {id:"u2-6",u:2,n:6,ans:3,q:"螺絲攻其第一攻、第二攻、第三攻的區別",opts:["牙距之大小","牙距之深淺","孔之大小","倒角牙紋數之多少"]},
+  {id:"u2-7",u:2,n:7,ans:0,q:"操作砂輪機時，應配戴",opts:["安全眼鏡","望遠鏡","隱形眼鏡","近視眼鏡"]},
+  {id:"u2-8",u:2,n:8,ans:1,q:"牙距越小其固定",opts:["越鬆","越緊","與鬆緊度無關","越容易滑牙"]},
+  {id:"u2-9",u:2,n:9,ans:0,q:"木螺絲之規格是依據下列何者而定？",opts:["長度","直徑","螺紋","材質"]},
+  {id:"u2-10",u:2,n:10,ans:2,q:"薄鐵板要固定器具最好採用",opts:["英制螺絲","公制螺絲","螺絲與螺母","木螺絲"]},
+  {id:"u2-11",u:2,n:11,ans:3,q:"以手電鑽鑽孔，當接近完成時進刀速度應",opts:["加快","維持不變","切斷電源","減慢"]},
+  {id:"u2-12",u:2,n:12,ans:2,q:"測試固定螺絲鎖緊的程度是用",opts:["固定扳手","梅花扳手","扭力扳手","套筒扳手"]},
+  {id:"u2-13",u:2,n:13,ans:0,q:"平墊片之作用在",opts:["增加壓迫面積","增加機械強度","增加摩擦損","減少摩擦損"]},
+  {id:"u2-14",u:2,n:14,ans:3,q:"潮濕的皮膚其電阻會",opts:["提高","失效","不變","降低"]},
+  {id:"u2-15",u:2,n:15,ans:3,q:"有關工具使用規則，下列敘述何者正確？",opts:["可將鉛管套於扳手柄以增加力矩","刮刀都是用單手握持的","螺絲起子可做鑿刀使用","禁止以甲工具代替乙工具使用"]},
+  {id:"u2-16",u:2,n:16,ans:0,q:"可測量線徑之量具為",opts:["測微器、線規、游標尺","測微器、線規、卷尺","測微器、游標尺、卷尺","游標尺、線規、卷尺"]},
+  {id:"u2-17",u:2,n:17,ans:2,q:"1'（呎）是（  ）英吋。",opts:["8\"","10\"","12\"","16\""]},
+  {id:"u2-18",u:2,n:18,ans:1,q:"1\"（英寸）是（  ）mm。",opts:["2.54","25.4","3.54","35.4"]},
+  {id:"u2-19",u:2,n:19,ans:3,q:"測量光線明亮程度的儀表為",opts:["示波器","頻率表","轉速表","照度表"]},
+  {id:"u2-20",u:2,n:20,ans:1,q:"測量電磁接觸器之接點是否正常，不可使用",opts:["導通試驗器","相序計","三用電表","數位三用電表"]},
+  {id:"u2-21",u:2,n:21,ans:3,q:"在不通電的情況下，測量電磁接觸器之線圈是否正常，三用電表應撥在",opts:["DCV 檔","ACV 檔","DCmA 檔","歐姆檔"]},
+  {id:"u2-22",u:2,n:22,ans:2,q:"使用三用電表測量電壓時",opts:["需作 0 調整","不必注意其為交流或直流","將電壓檔位先調至最高檔","不必注意指針之零點"]},
+  {id:"u2-23",u:2,n:23,ans:1,q:"指針型電表面板上設置鏡面（刻度下方成扇形）是為了避免下列何者之誤差？",opts:["儀器","人為","環境","電路"]},
+  {id:"u2-24",u:2,n:24,ans:0,q:"一般配置圖上器具位置之標示線為器具之",opts:["中心線","右側邊線","左側邊線","底線"]},
+  {id:"u2-25",u:2,n:25,ans:3,q:"固定配電器具時",opts:["沒有方向性之限制","必須向右對齊","必須向左對齊","依圖示及器具說明固定之"]},
+  {id:"u2-26",u:2,n:26,ans:3,q:"在 DIN 軌道上固定組合式端子台時，則",opts:["所有端台必須具相同規格","只能裝置兩種不同規格之端子台","只能裝置同一規格之一般端子台及不同規格之接地端子台","必須裝末端固定板"]},
+  {id:"u2-27",u:2,n:27,ans:3,q:"一般三用電表不能直接量測下列何者？",opts:["直流電壓","交流電壓","直流電流","交流電流"]},
+  {id:"u2-28",u:2,n:28,ans:0,q:"規格為 5.5-6 的壓接端子，其中 6 字是表示",opts:["鎖緊用螺絲最大直徑","端子之總長","導線的線徑","剝線的長度"]},
+  {id:"u2-29",u:2,n:29,ans:0,q:"固定電表之螺母應使用的工具為",opts:["套筒起子","尖嘴鉗","壓接鉗","鋼絲鉗"]},
+  {id:"u2-30",u:2,n:30,ans:3,q:"使用起子時，則",opts:["一字起子刃部要磨尖","十字起子刃部要磨尖","十字起子可當一字起子使用","選擇合適尺寸之起子"]},
+  {id:"u2-31",u:2,n:31,ans:1,q:"使用電工刀，刀口宜向",opts:["內","外","上","下"]},
+  {id:"u2-32",u:2,n:32,ans:2,q:"在對金屬工作物加工時，不可注油來潤滑者為",opts:["鑽孔","鉸牙","銼刀","鋸削"]},
+  {id:"u2-33",u:2,n:33,ans:1,q:"電磁開關之積熱電驛，用於保護",opts:["線路短路","電動機過載","接地","漏電"]},
+  {id:"u2-34",u:2,n:34,ans:3,q:"積熱電驛之額定電流為 15A，則其過載電流調整鈕的範圍為",opts:["18～26A","17～24A","9～15A","12～18A"]},
+  {id:"u2-35",u:2,n:35,ans:0,q:"安裝選擇開關時，則",opts:["必須先檢查接點是否正常","將墊片分別置於鐵板之兩邊","不必注意裝置角度","將不用接線之接點螺絲取下"]},
+  {id:"u2-36",u:2,n:36,ans:0,q:"利用虎鉗夾持已完工之加工面，須下列何種材料作為墊片？",opts:["銅","鐵","鋼","破布"]},
+  {id:"u2-37",u:2,n:37,ans:1,q:"裝置無熔線斷路器時，則",opts:["將斷路器置於 ON 位置","將斷路器置於 OFF 位置","將斷路器置於跳脫位置","將斷路器置於 ON 位置且用膠布貼牢"]},
+  {id:"u2-38",u:2,n:38,ans:2,q:"裝置限制開關時，則",opts:["不必調整其動作距離","不必調整其動作方向","應配置或預留接地線","應加裝防爆安全罩"]},
+  {id:"u2-39",u:2,n:39,ans:1,q:"電晶體組件常用的電烙鐵以",opts:["2～5W","30～40W","100～150W","200～300W"]},
+  {id:"u2-40",u:2,n:40,ans:3,q:"下列何者不是電氣火災發生的原因？",opts:["由於電荷聚集，產生靜電火花放電，引燃易燃物","因開關啟斷時所發生的火花，引燃附近的外物","因電路短路引起高溫","電流流入人體"]},
+  {id:"u2-41",u:2,n:41,ans:2,q:"電動機、變壓器等設備所引起火災屬於",opts:["A 類","B 類","C 類","D 類"]},
+  {id:"u2-42",u:2,n:42,ans:1,q:"電烙鐵用完後，應進行下列何項安全步驟？",opts:["不必拔掉電源","拿住插頭拔除電源","直接握住電烙鐵用力拉離電源即可","拿住電源線把插頭拉下"]},
+  {id:"u2-43",u:2,n:43,ans:1,q:"配電盤箱做自主檢查時，當操作電氣控制開關前應注意事項為",opts:["不必顧慮後端負載情況","須先確認配電盤箱輸入電源電壓及切離負載","每次均需重覆操作幾次以確保開關動作確實","須先投入負載"]},
+  {id:"u2-44",u:2,n:44,ans:3,q:"遇有電氣事故所引起的火災，在未切斷電源前，不宜使用",opts:["滅火砂","二氧化碳滅火器","乾粉滅火器","水"]},
+  {id:"u2-45",u:2,n:45,ans:0,q:"危險場所的各接線盒、燈具及金屬管接頭必須用螺紋接合，且為",opts:["防爆型","防塵型","防水型","隔音型"]},
+  {id:"u2-46",u:2,n:46,ans:3,q:"選擇滅火器材是依下列何者而定？",opts:["起火點","風向","氣候","燃燒物"]},
+  {id:"u2-47",u:2,n:47,ans:3,q:"有關防止易燃氣體爆炸之方法，下列敘述何者錯誤？",opts:["防止洩漏","防止溫度過高","遠離火種","減少通風效果"]},
+  {id:"u2-48",u:2,n:48,ans:1,q:"低壓接觸型驗電筆會亮代表",opts:["電源電壓異常","電流通過人體","電源漏電","電路電壓失常"]},
+  {id:"u2-49",u:2,n:49,ans:1,q:"人體的電阻比正常接地電阻為",opts:["小","大","因人而異","因地而異"]},
+  {id:"u2-50",u:2,n:50,ans:0,q:"工作人員如肢體受傷出血，應將傷部",opts:["高舉","平放","放低","頭部朝下"]},
+  {id:"u2-51",u:2,n:51,ans:1,q:"國產指針型三用電表撥在歐姆檔作測量時，紅棒插在「＋」端插孔，黑棒插在「–」端插孔，此時黑棒是與其內部電池",opts:["負極接通","正極接通","斷路","短路"]},
+  {id:"u2-52",u:2,n:52,ans:0,q:"某人觸電遇難須搭救時，應先",opts:["移開接觸之帶電體","檢查心臟是否仍在跳動","檢查呼吸是否正常","用手拉開遇難者與帶電體後再行急救"]},
+  {id:"u2-53",u:2,n:53,ans:3,q:"有關防止感電，下列何者不宜？",opts:["停電作業","手腳清潔乾燥","鞋子應為膠鞋且清潔乾燥","赤腳作業"]},
+  {id:"u2-54",u:2,n:54,ans:2,q:"家庭用之無熔線斷路器較為常用的過載跳脫方式為",opts:["完全電磁式","熱動電磁式","熱動式","電子式"]},
+  {id:"u2-55",u:2,n:55,ans:3,q:"換裝保險絲時，應注意下列何種事項？",opts:["所使用的保險絲，其電流容量不要過小，以免經常更換","以鐵絲或銅絲取代，以防再斷","使用電流容量約等於安全電流 3 到 4 倍的保險絲","遵照電路電流量，選用適宜的保險絲"]},
+  {id:"u2-56",u:2,n:56,ans:3,q:"執行檢修作業中，下列何者為正確的態度？",opts:["精神恍惚，打瞌睡","可談天說話","可邊工作，邊聽熱門音樂","遵守各種職業安全衛生相關規定"]},
+  {id:"u2-57",u:2,n:57,ans:1,q:"在器具板上施行盤箱加工，做鑽孔、攻牙時，必須配戴",opts:["耳機、安全帽","耳塞（或耳罩）、護目鏡","口罩、安全帽","口罩、護目鏡"]},
+  {id:"u2-58",u:2,n:58,ans:3,q:"在器具板上施行盤箱加工，若要鑽孔時，必須使用",opts:["釘槍","鐵鎚","攻牙機","手電鑽"]},
+  {id:"u2-59",u:2,n:59,ans:2,q:"在器具板上施行盤箱加工，鑽孔後，若要攻牙時，必須使用",opts:["釘槍","鐵鎚","攻牙機","手電鑽"]},
+  {id:"u2-60",u:2,n:60,ans:2,q:"以 O 型絕緣端子製作接地線時，應使用壓接工具為",opts:["斜口鉗","電工鉗","絕緣端子壓接鉗","切管器"]},
+  {id:"u2-61",u:2,n:61,ans:2,img:"u2_q61",q:"如下圖所示，為液面控制器感測棒 E1、E2、E3，其中須接地之感測棒為",opts:["E1","E2","E3","任一感測棒"]},
+  {id:"u2-62",u:2,n:62,ans:3,q:"套裝 O 型號碼管時，下列何者正確",opts:["號碼管可任意套裝，不必依線號編製套裝","接有兩條導線的接點，僅套裝一只號碼管即可","施作號碼管僅需部分套裝，不需全部套裝","套裝 O 型號碼管直向裝置時，其標示須全部右視配置或左視配置"]},
+  {id:"u2-63",u:2,n:63,ans:2,q:"套裝 O 型號碼管時，下列何者正確",opts:["可切開號碼管裝置","號碼管裝置方向，在同一工作盤面中可任意裝置，不必在意","O 型號碼管橫向裝置時，須正視配置","可任意套裝，不必依線號編製套裝"]},
+  {id:"u2-64",u:2,n:64,ans:1,q:"施作導線壓接時，須使用下列何種工具？",opts:["萬用鉗","具扭力控制壓接鉗","電工刀","電纜剪"]},
+  {id:"u2-65",u:2,n:65,ans:2,q:"用電鑽施作盤箱加工時，應在鑽孔處加",opts:["汽油","去漬油","切削油","煤油"]},
+  {id:"u2-66",u:2,n:66,ans:0,q:"電纜剝皮時，要使用下列何種工具？",opts:["電纜剝皮刀","萬用鉗","電工鉗","壓接鉗"]},
+  {id:"u2-67",u:2,n:67,ans:1,q:"盤箱加工固定器具時，須使用何種螺絲固定？",opts:["鋼板螺絲釘","圓頭螺絲釘","鐵板牙螺絲釘","木螺絲釘"]},
+  {id:"u2-68",u:2,n:68,ans:2,q:"盤箱加工以十字螺絲釘固定器具時，須使用何種工具？",opts:["尖嘴鉗","剝線鉗","十字起子","一字起子"]},
+  {id:"u2-69",u:2,n:69,ans:0,q:"高感度高速度漏電斷路器之動作時間，當達到額定動作電流時，會在幾秒內動作？",opts:["0.1 秒","0.5 秒","1 秒","1.5 秒"]},
+  {id:"u2-70",u:2,n:70,ans:2,q:"工場中配電箱前之操作門板開啟工作範圍，應以下列何種顏色標示？",opts:["白色","藍色","黃色","綠色"]}
+];
+
+/* =========================================================
+   3. 狀態與持久化邏輯（錯題本僅允許手動移除，永不自動移除）
+   ========================================================= */
+const STORAGE_WRONG = "ind_wiring_c1c2_wrong_v1";
+const LABELS = ["①", "②", "③", "④"];
+
+let state = {
+  scope: "all",       // 'all' | 'u1' | 'u2' | 'wrong'
+  mode: "quiz",       // 'quiz' | 'study' | 'list'
+  shuffleQ: false,
+  shuffleOpt: false,
+  wrongSet: new Set(JSON.parse(localStorage.getItem(STORAGE_WRONG) || "[]")),
+  deck: [],           // array of { qObj, optOrder: [0,1,2,3] }
+  index: 0,
+  answers: {}         // qId -> chosenOrigIdx (for current round only)
+};
+
+function saveWrongSet() {
+  localStorage.setItem(STORAGE_WRONG, JSON.stringify([...state.wrongSet]));
+  document.getElementById("wrong-count-badge").textContent = state.wrongSet.size;
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildDeck(resetAnswers = true) {
+  let list = QUESTIONS.filter(q => {
+    if (state.scope === "u1") return q.u === 1;
+    if (state.scope === "u2") return q.u === 2;
+    if (state.scope === "wrong") return state.wrongSet.has(q.id);
+    return true;
+  });
+  if (state.shuffleQ) list = shuffleArr(list);
+  state.deck = list.map(qObj => ({
+    qObj,
+    optOrder: state.shuffleOpt ? shuffleArr([0, 1, 2, 3]) : [0, 1, 2, 3]
+  }));
+  state.index = 0;
+  if (resetAnswers) state.answers = {};
+  render();
+}
+
+function setScope(sc) {
+  state.scope = sc;
+  buildDeck(true);
+}
+
+function setMode(m) {
+  state.mode = m;
+  render();
+}
+
+function toggleShuffleQ() {
+  state.shuffleQ = document.getElementById("chk-shuffle-q").checked;
+  buildDeck(true);
+}
+
+function toggleShuffleOpt() {
+  state.shuffleOpt = document.getElementById("chk-shuffle-opt").checked;
+  state.deck.forEach(item => {
+    item.optOrder = state.shuffleOpt ? shuffleArr([0, 1, 2, 3]) : [0, 1, 2, 3];
+  });
+  render();
+}
+
+function restartRound() {
+  buildDeck(true);
+}
+
+function addWrong(qId) {
+  state.wrongSet.add(qId);
+  saveWrongSet();
+  render();
+}
+
+function removeWrongManual(qId) {
+  state.wrongSet.delete(qId);
+  saveWrongSet();
+  if (state.scope === "wrong") {
+    const curIdx = state.index;
+    state.deck = state.deck.filter(item => item.qObj.id !== qId);
+    if (state.index >= state.deck.length) {
+      state.index = Math.max(0, state.deck.length - 1);
+    } else {
+      state.index = curIdx;
+    }
+  }
+  render();
+}
+
+function clearAllWrong() {
+  if (state.wrongSet.size === 0) return;
+  if (confirm(`確定要手動清空錯題本中的所有 ${state.wrongSet.size} 題嗎？`)) {
+    state.wrongSet.clear();
+    saveWrongSet();
+    if (state.scope === "wrong") buildDeck(true);
+    else render();
+  }
+}
+
+function answerQuestion(qId, origOptIdx) {
+  if (state.mode !== "quiz") return;
+  if (state.answers[qId] !== undefined) return; // 本輪已作答
+  const qObj = QUESTIONS.find(x => x.id === qId);
+  state.answers[qId] = origOptIdx;
+  if (origOptIdx !== qObj.ans) {
+    // 答錯自動收錄；答對絕對不自動移除！
+    state.wrongSet.add(qId);
+    saveWrongSet();
+  }
+  render();
+}
+
+function retrySingleQuestion(qId) {
+  delete state.answers[qId];
+  if (state.shuffleOpt) {
+    const item = state.deck.find(x => x.qObj.id === qId);
+    if (item) item.optOrder = shuffleArr([0, 1, 2, 3]);
+  }
+  render();
+}
+
+function go(delta) {
+  if (state.deck.length === 0) return;
+  state.index = Math.max(0, Math.min(state.deck.length - 1, state.index + delta));
+  render();
+}
+
+function jumpTo(i) {
+  state.index = i;
+  render();
+}
+
+function toggleJumpGrid() {
+  const el = document.getElementById("jump-panel");
+  el.style.display = el.style.display === "none" ? "block" : "none";
+}
+
+function renderOptionContent(qObj, origIdx) {
+  if (qObj.optImg) {
+    return SVG_LIB[qObj.opts[origIdx]] || "[圖示]";
+  }
+  return qObj.opts[origIdx];
+}
+
+function renderQuestionCard(item, displayNo, totalNo, isListMode) {
+  const { qObj, optOrder } = item;
+  const inWrong = state.wrongSet.has(qObj.id);
+  const chosen = state.answers[qObj.id];
+  const isStudy = state.mode === "study" || isListMode;
+  const answered = chosen !== undefined;
+  const unitLabel = qObj.u === 1 ? "單元一：識圖與繪圖" : "單元二：電氣器具之裝置";
+
+  const correctDispPos = optOrder.indexOf(qObj.ans);
+  const diagramHtml = qObj.img
+    ? `<div class="diagram-box">${SVG_LIB[qObj.img] || ""}</div>`
+    : "";
+
+  const wrongBtnHtml = inWrong
+    ? `<button class="btn danger-btn" onclick="removeWrongManual('${qObj.id}')">✖ 手動移出錯題本</button>`
+    : `<button class="btn" onclick="addWrong('${qObj.id}')">＋ 加入錯題本</button>`;
+
+  const optionsHtml = optOrder.map((origIdx, dispIdx) => {
+    let cls = "opt-btn";
+    if (isStudy) {
+      if (origIdx === qObj.ans) cls += " correct";
+    } else if (answered) {
+      if (origIdx === qObj.ans) cls += " correct";
+      else if (origIdx === chosen) cls += " wrong";
+    }
+    const disabled = (isStudy || answered) ? "disabled" : "";
+    return `
+      <button class="${cls}" ${disabled} onclick="answerQuestion('${qObj.id}', ${origIdx})">
+        <span class="opt-idx">${LABELS[dispIdx]}</span>
+        <span class="opt-content">${renderOptionContent(qObj, origIdx)}</span>
+      </button>
+    `;
+  }).join("");
+
+  let feedbackHtml = "";
+  if (isStudy) {
+    feedbackHtml = `
+      <div class="feedback study">
+        <span>✅ 正確答案：${LABELS[correctDispPos]}${qObj.optImg ? "（如上方綠框圖示）" : " " + qObj.opts[qObj.ans]}</span>
+        <span style="font-size:0.84rem;opacity:0.85;">原題號：單元${qObj.u === 1 ? "一" : "二"} 第 ${qObj.n} 題（原始解答：${LABELS[qObj.ans]}）</span>
+      </div>`;
+  } else if (answered) {
+    const isOk = chosen === qObj.ans;
+    feedbackHtml = `
+      <div class="feedback ${isOk ? "ok" : "err"}">
+        <span>${isOk ? "🎉 答對了！" : "❌ 答錯了！"} 正確答案為 ${LABELS[correctDispPos]}${qObj.optImg ? "（見綠框圖示）" : " " + qObj.opts[qObj.ans]}</span>
+        <button class="btn" style="padding:4px 10px;font-size:0.84rem;" onclick="retrySingleQuestion('${qObj.id}')">🔁 重作此題</button>
+      </div>`;
+  }
+
+  return `
+    <article class="q-card">
+      <div class="q-meta">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="q-tag ${qObj.u === 2 ? "u2" : ""}">${unitLabel}｜第 ${qObj.n} 題</span>
+          <span class="q-tag" style="background:#f1f5f9;color:#475569;">進度 ${displayNo} / ${totalNo}</span>
+          ${inWrong ? `<span class="q-tag wrong-tag">📌 錯題本中</span>` : ""}
+        </div>
+        <div>${wrongBtnHtml}</div>
+      </div>
+      <p class="q-stem">${qObj.n}. ${qObj.q}</p>
+      ${diagramHtml}
+      <div class="options-grid ${qObj.optImg ? "svg-options" : ""}">
+        ${optionsHtml}
+      </div>
+      ${feedbackHtml}
+    </article>
+  `;
+}
+
+function updateTopUI() {
+  ["all", "u1", "u2", "wrong"].forEach(s => {
+    document.getElementById("scope-" + s).classList.toggle("active", state.scope === s);
+  });
+  ["quiz", "study", "list"].forEach(m => {
+    document.getElementById("mode-" + m).classList.toggle("active", state.mode === m);
+  });
+  document.getElementById("wrong-count-badge").textContent = state.wrongSet.size;
+  document.getElementById("wrong-notice").style.display = state.scope === "wrong" ? "block" : "none";
+  document.getElementById("search-wrap").style.display = state.mode === "list" ? "block" : "none";
+
+  // 統計
+  const total = state.deck.length;
+  let okCnt = 0, errCnt = 0;
+  state.deck.forEach(({ qObj }) => {
+    const ch = state.answers[qObj.id];
+    if (ch !== undefined) {
+      if (ch === qObj.ans) okCnt++;
+      else errCnt++;
+    }
+  });
+  const done = okCnt + errCnt;
+  const acc = done ? Math.round((okCnt / done) * 100) : 0;
+
+  document.getElementById("stat-progress").textContent =
+    total === 0 ? "第 0 / 0 題" : (state.mode === "list" ? `共 ${total} 題` : `第 ${state.index + 1} / ${total} 題`);
+  document.getElementById("stat-correct").textContent = `答對：${okCnt}`;
+  document.getElementById("stat-wrong-round").textContent = `本輪答錯：${errCnt}`;
+  document.getElementById("stat-acc").textContent = `正確率：${acc}%`;
+
+  const pct = total === 0 ? 0 : (state.mode === "quiz" ? (done / total) * 100 : ((state.index + 1) / total) * 100);
+  document.getElementById("progress-fill").style.width = `${Math.min(100, pct)}%`;
+
+  // 題號跳轉網格
+  const grid = document.getElementById("jump-grid");
+  grid.innerHTML = state.deck.map((item, idx) => {
+    const q = item.qObj;
+    const ch = state.answers[q.id];
+    let cls = "jump-btn";
+    if (idx === state.index && state.mode !== "list") cls += " current";
+    else if (ch !== undefined) cls += (ch === q.ans ? " done-ok" : " done-err");
+    if (state.wrongSet.has(q.id)) cls += " in-wrong";
+    return `<button class="${cls}" title="單元${q.u} 第${q.n}題" onclick="jumpTo(${idx})">${idx + 1}</button>`;
+  }).join("");
+}
+
+function render() {
+  updateTopUI();
+  const app = document.getElementById("app");
+
+  if (state.deck.length === 0) {
+    app.innerHTML = `
+      <div class="q-card empty-state">
+        <h3>${state.scope === "wrong" ? "🎉 錯題本目前是空的！" : "沒有符合條件的題目"}</h3>
+        <p>${state.scope === "wrong" ? "作答錯誤的題目會自動加入錯題本，您也可以在任意題目手動加入錯題本。" : "請切換其他範圍試試看。"}</p>
+        <button class="btn primary-btn" onclick="setScope('all')">回到全部題庫</button>
+      </div>`;
+    return;
+  }
+
+  if (state.mode === "list") {
+    const kw = (document.getElementById("search-box").value || "").trim().toLowerCase();
+    const filtered = state.deck.filter(({ qObj }) => {
+      if (!kw) return true;
+      return (
+        qObj.q.toLowerCase().includes(kw) ||
+        String(qObj.n) === kw ||
+        (!qObj.optImg && qObj.opts.some(o => o.toLowerCase().includes(kw)))
+      );
+    });
+    if (filtered.length === 0) {
+      app.innerHTML = `<div class="q-card empty-state"><h3>查無包含「${kw}」的題目</h3></div>`;
+      return;
+    }
+    app.innerHTML = filtered.map((item, i) => renderQuestionCard(item, i + 1, filtered.length, true)).join("");
+    return;
+  }
+
+  const curItem = state.deck[state.index];
+  const cardHtml = renderQuestionCard(curItem, state.index + 1, state.deck.length, false);
+  const navHtml = `
+    <div class="nav-bar">
+      <div class="nav-group">
+        <button class="btn" onclick="go(-1)" ${state.index === 0 ? "disabled" : ""}>⬅️ 上一題</button>
+        <button class="btn primary-btn" onclick="go(1)" ${state.index === state.deck.length - 1 ? "disabled" : ""}>下一題 ➡️</button>
+      </div>
+      <div class="nav-group">
+        <button class="btn warn-btn" onclick="restartRound()">🔄 重刷本輪</button>
+      </div>
+    </div>
+  `;
+  app.innerHTML = cardHtml + navHtml;
+}
+
+// 支援鍵盤快捷操作（←/→ 換題，1-4 作答）
+document.addEventListener("keydown", (e) => {
+  if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+  if (state.mode === "list" || state.deck.length === 0) return;
+  if (e.key === "ArrowLeft") go(-1);
+  else if (e.key === "ArrowRight") go(1);
+  else if (state.mode === "quiz" && ["1", "2", "3", "4"].includes(e.key)) {
+    const idx = parseInt(e.key, 10) - 1;
+    const item = state.deck[state.index];
+    if (item && item.optOrder[idx] !== undefined) {
+      answerQuestion(item.qObj.id, item.optOrder[idx]);
+    }
+  }
+});
+
+// 初始化
+saveWrongSet();
+buildDeck(true);
+</script>
+</body>
+</html>
