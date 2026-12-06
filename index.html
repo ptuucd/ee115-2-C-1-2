@@ -473,7 +473,7 @@
   <main id="app"></main>
 </div>
 
-<script src="/create-by-hyj/hyj-sync.js"></script>
+<script src="/create-by-hyj/hyj-sync.js?v=3"></script>
 <script>
 /* =========================================================
    1. 內嵌向量電路圖與符號庫（對應 PDF 原始題目與選項圖示）
@@ -1210,20 +1210,36 @@ let state = {
   answers: {}         // qId -> chosenOrigIdx (for current round only)
 };
 
-function syncWiringProgressToCloud(immediate = false) {
-  if (!window.HYJ_SYNC) return;
-  window.HYJ_SYNC.pushQuizProgress(QUIZ_SYNC_ID, {
+function getWiringCursor() {
+  const curItem = state.deck[state.index];
+  return {
+    scope: state.scope || "all",
+    mode: state.mode || "quiz",
+    idx: state.mode === "list" ? 0 : Math.max(0, Number(state.index || 0)),
+    qid: curItem && curItem.qObj ? curItem.qObj.id : "",
+    deckLen: state.deck.length || QUESTIONS.length
+  };
+}
+
+function buildWiringSnapshot(userInteracted = false) {
+  return {
     wrongIds: [...state.wrongSet],
     doneIds: [...state.doneSet],
     totalQuestions: QUESTIONS.length,
     attemptCount: state.doneSet.size,
-    lastScope: state.scope
-  }, immediate);
+    cursor: getWiringCursor(),
+    userInteracted: !!userInteracted
+  };
 }
 
-function saveWrongSet() {
+function syncWiringProgressToCloud(immediate = false, userInteracted = false) {
+  if (!window.HYJ_SYNC) return;
+  window.HYJ_SYNC.pushQuizProgress(QUIZ_SYNC_ID, buildWiringSnapshot(userInteracted), immediate);
+}
+
+function saveWrongSet(userInteracted = false) {
   localStorage.setItem(STORAGE_WRONG, JSON.stringify([...state.wrongSet]));
-  syncWiringProgressToCloud(false);
+  syncWiringProgressToCloud(false, userInteracted);
   document.getElementById("wrong-count-badge").textContent = state.wrongSet.size;
 }
 
@@ -1259,11 +1275,13 @@ function buildDeck(resetAnswers = true) {
 function setScope(sc) {
   state.scope = sc;
   buildDeck(true);
+  syncWiringProgressToCloud(false, true);
 }
 
 function setMode(m) {
   state.mode = m;
   render();
+  syncWiringProgressToCloud(false, true);
 }
 
 function toggleShuffleQ() {
@@ -1285,13 +1303,13 @@ function restartRound() {
 
 function addWrong(qId) {
   state.wrongSet.add(qId);
-  saveWrongSet();
+  saveWrongSet(true);
   render();
 }
 
 function removeWrongManual(qId) {
   state.wrongSet.delete(qId);
-  saveWrongSet();
+  saveWrongSet(true);
   if (state.scope === "wrong") {
     const curIdx = state.index;
     state.deck = state.deck.filter(item => item.qObj.id !== qId);
@@ -1308,7 +1326,7 @@ function clearAllWrong() {
   if (state.wrongSet.size === 0) return;
   if (confirm(`確定要手動清空錯題本中的所有 ${state.wrongSet.size} 題嗎？`)) {
     state.wrongSet.clear();
-    saveWrongSet();
+    saveWrongSet(true);
     if (state.scope === "wrong") buildDeck(true);
     else render();
   }
@@ -1323,12 +1341,12 @@ function answerQuestion(qId, origOptIdx) {
   if (origOptIdx !== qObj.ans) {
     // 答錯自動收錄；答對絕對不自動移除！
     state.wrongSet.add(qId);
-    saveWrongSet();
+    saveWrongSet(true);
   }
   const allAnswered = state.deck.length > 0 && state.deck.every(item => state.answers[item.qObj.id] !== undefined);
   if (allAnswered && !state.roundLogged) {
     state.roundLogged = true;
-    syncWiringProgressToCloud(true);
+    syncWiringProgressToCloud(true, true);
     if (window.HYJ_SYNC) {
       let ok = 0, bad = 0;
       state.deck.forEach(({ qObj: itemQ }) => {
@@ -1344,7 +1362,7 @@ function answerQuestion(qId, origOptIdx) {
       });
     }
   } else {
-    syncWiringProgressToCloud(false);
+    syncWiringProgressToCloud(false, true);
   }
   render();
 }
@@ -1360,13 +1378,17 @@ function retrySingleQuestion(qId) {
 
 function go(delta) {
   if (state.deck.length === 0) return;
-  state.index = Math.max(0, Math.min(state.deck.length - 1, state.index + delta));
+  const next = Math.max(0, Math.min(state.deck.length - 1, state.index + delta));
+  if (next === state.index) return;
+  state.index = next;
   render();
+  syncWiringProgressToCloud(false, true);
 }
 
 function jumpTo(i) {
   state.index = i;
   render();
+  syncWiringProgressToCloud(false, true);
 }
 
 function toggleJumpGrid() {
@@ -1561,25 +1583,42 @@ document.addEventListener("keydown", (e) => {
 });
 
 // 初始化
-saveWrongSet();
+saveWrongSet(false);
 buildDeck(true);
 if (window.HYJ_SYNC) {
   window.HYJ_SYNC.attachQuiz({
     quizId: QUIZ_SYNC_ID,
-    getSnapshot: () => ({
-      wrongIds: [...state.wrongSet],
-      doneIds: [...state.doneSet],
-      totalQuestions: QUESTIONS.length,
-      attemptCount: state.doneSet.size,
-      lastScope: state.scope
-    }),
-    onCloudUpdate: (entry) => {
+    getSnapshot: () => buildWiringSnapshot(false),
+    onCloudUpdate: (entry, meta) => {
       if (Array.isArray(entry.wrongIds)) {
         state.wrongSet = new Set(entry.wrongIds.filter(id => validQuestionIds.has(id)));
         try { localStorage.setItem(STORAGE_WRONG, JSON.stringify([...state.wrongSet])); } catch (e) {}
       }
       if (Array.isArray(entry.doneIds)) {
         state.doneSet = new Set(entry.doneIds.filter(id => validQuestionIds.has(id)));
+      }
+      if (meta && meta.allowCursorRestore && meta.cursor) {
+        const cur = meta.cursor;
+        const validScope = cur.scope && ["all", "u1", "u2", "wrong"].includes(cur.scope);
+        const validMode = cur.mode && ["quiz", "study", "list"].includes(cur.mode);
+        const curItem = state.deck[state.index];
+        const curQid = curItem && curItem.qObj ? String(curItem.qObj.id) : "";
+        const targetQid = cur.qid ? String(cur.qid) : "";
+        const diffScope = validScope && cur.scope !== state.scope;
+        const diffMode = validMode && cur.mode !== state.mode;
+        const diffPos = (cur.idx > 0 && cur.idx !== state.index) || (targetQid && targetQid !== curQid);
+        if (diffScope || diffMode || diffPos) {
+          if (validScope) state.scope = cur.scope;
+          if (validMode) state.mode = cur.mode;
+          buildDeck(true);
+          if (state.deck.length > 0) {
+            let targetIdx = targetQid ? state.deck.findIndex(item => item.qObj && String(item.qObj.id) === targetQid) : -1;
+            if (targetIdx < 0 && Number.isFinite(cur.idx)) {
+              targetIdx = Math.max(0, Math.min(state.deck.length - 1, cur.idx));
+            }
+            if (targetIdx >= 0) state.index = targetIdx;
+          }
+        }
       }
       render();
     }
