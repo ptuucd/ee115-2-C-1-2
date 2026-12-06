@@ -473,7 +473,7 @@
   <main id="app"></main>
 </div>
 
-<script src="/create-by-hyj/hyj-sync.js?v=3"></script>
+<script src="/create-by-hyj/hyj-sync.js?v=4"></script>
 <script>
 /* =========================================================
    1. 內嵌向量電路圖與符號庫（對應 PDF 原始題目與選項圖示）
@@ -1237,10 +1237,10 @@ function syncWiringProgressToCloud(immediate = false, userInteracted = false) {
   window.HYJ_SYNC.pushQuizProgress(QUIZ_SYNC_ID, buildWiringSnapshot(userInteracted), immediate);
 }
 
-function saveWrongSet(userInteracted = false) {
+function saveWrongSet(syncCloud = false) {
   localStorage.setItem(STORAGE_WRONG, JSON.stringify([...state.wrongSet]));
-  syncWiringProgressToCloud(false, userInteracted);
   document.getElementById("wrong-count-badge").textContent = state.wrongSet.size;
+  if (syncCloud) syncWiringProgressToCloud(false, true);
 }
 
 function shuffleArr(arr) {
