@@ -473,6 +473,7 @@
   <main id="app"></main>
 </div>
 
+<script src="/create-by-hyj/hyj-sync.js"></script>
 <script>
 /* =========================================================
    1. 內嵌向量電路圖與符號庫（對應 PDF 原始題目與選項圖示）
@@ -1186,7 +1187,9 @@ const QUESTIONS = [
    3. 狀態與持久化邏輯（錯題本僅允許手動移除，永不自動移除）
    ========================================================= */
 const STORAGE_WRONG = "ind_wiring_c1c2_wrong_v1";
+const QUIZ_SYNC_ID = "ee115-2-C-1-2";
 const LABELS = ["①", "②", "③", "④"];
+const validQuestionIds = new Set(QUESTIONS.map(q => q.id));
 
 let state = {
   scope: "all",       // 'all' | 'u1' | 'u2' | 'wrong'
@@ -1194,13 +1197,33 @@ let state = {
   shuffleQ: false,
   shuffleOpt: false,
   wrongSet: new Set(JSON.parse(localStorage.getItem(STORAGE_WRONG) || "[]")),
+  doneSet: (() => {
+    try {
+      const all = JSON.parse(localStorage.getItem("hyj_local_done_v1") || "{}");
+      const arr = all[QUIZ_SYNC_ID];
+      return Array.isArray(arr) ? new Set(arr.filter(id => validQuestionIds.has(id))) : new Set();
+    } catch (e) { return new Set(); }
+  })(),
+  roundLogged: false,
   deck: [],           // array of { qObj, optOrder: [0,1,2,3] }
   index: 0,
   answers: {}         // qId -> chosenOrigIdx (for current round only)
 };
 
+function syncWiringProgressToCloud(immediate = false) {
+  if (!window.HYJ_SYNC) return;
+  window.HYJ_SYNC.pushQuizProgress(QUIZ_SYNC_ID, {
+    wrongIds: [...state.wrongSet],
+    doneIds: [...state.doneSet],
+    totalQuestions: QUESTIONS.length,
+    attemptCount: state.doneSet.size,
+    lastScope: state.scope
+  }, immediate);
+}
+
 function saveWrongSet() {
   localStorage.setItem(STORAGE_WRONG, JSON.stringify([...state.wrongSet]));
+  syncWiringProgressToCloud(false);
   document.getElementById("wrong-count-badge").textContent = state.wrongSet.size;
 }
 
@@ -1226,7 +1249,10 @@ function buildDeck(resetAnswers = true) {
     optOrder: state.shuffleOpt ? shuffleArr([0, 1, 2, 3]) : [0, 1, 2, 3]
   }));
   state.index = 0;
-  if (resetAnswers) state.answers = {};
+  if (resetAnswers) {
+    state.answers = {};
+    state.roundLogged = false;
+  }
   render();
 }
 
@@ -1293,10 +1319,32 @@ function answerQuestion(qId, origOptIdx) {
   if (state.answers[qId] !== undefined) return; // 本輪已作答
   const qObj = QUESTIONS.find(x => x.id === qId);
   state.answers[qId] = origOptIdx;
+  state.doneSet.add(qId);
   if (origOptIdx !== qObj.ans) {
     // 答錯自動收錄；答對絕對不自動移除！
     state.wrongSet.add(qId);
     saveWrongSet();
+  }
+  const allAnswered = state.deck.length > 0 && state.deck.every(item => state.answers[item.qObj.id] !== undefined);
+  if (allAnswered && !state.roundLogged) {
+    state.roundLogged = true;
+    syncWiringProgressToCloud(true);
+    if (window.HYJ_SYNC) {
+      let ok = 0, bad = 0;
+      state.deck.forEach(({ qObj: itemQ }) => {
+        if (state.answers[itemQ.id] === itemQ.ans) ok++;
+        else bad++;
+      });
+      window.HYJ_SYNC.logPractice({
+        quizId: QUIZ_SYNC_ID,
+        mode: state.mode,
+        scope: state.scope,
+        correct: ok,
+        wrong: bad
+      });
+    }
+  } else {
+    syncWiringProgressToCloud(false);
   }
   render();
 }
@@ -1515,6 +1563,28 @@ document.addEventListener("keydown", (e) => {
 // 初始化
 saveWrongSet();
 buildDeck(true);
+if (window.HYJ_SYNC) {
+  window.HYJ_SYNC.attachQuiz({
+    quizId: QUIZ_SYNC_ID,
+    getSnapshot: () => ({
+      wrongIds: [...state.wrongSet],
+      doneIds: [...state.doneSet],
+      totalQuestions: QUESTIONS.length,
+      attemptCount: state.doneSet.size,
+      lastScope: state.scope
+    }),
+    onCloudUpdate: (entry) => {
+      if (Array.isArray(entry.wrongIds)) {
+        state.wrongSet = new Set(entry.wrongIds.filter(id => validQuestionIds.has(id)));
+        try { localStorage.setItem(STORAGE_WRONG, JSON.stringify([...state.wrongSet])); } catch (e) {}
+      }
+      if (Array.isArray(entry.doneIds)) {
+        state.doneSet = new Set(entry.doneIds.filter(id => validQuestionIds.has(id)));
+      }
+      render();
+    }
+  });
+}
 </script>
 </body>
 </html>
